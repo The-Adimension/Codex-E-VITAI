@@ -1,0 +1,3423 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="VITAI -   | ATRIOM UI">
+    <meta name="theme-color" content="#1a1b26">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Codex E. VITAI x ATRIOM UI | The Adimension</title>
+    
+    <!-- Privacy Hardening: CSP and No-Referrer -->
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://badge.dimensions.ai https://d1bxh8uas1mnw7.cloudfront.net https://cdn.plu.mx https://cdn.scite.ai;
+        style-src 'self' 'unsafe-inline';
+        font-src 'self';
+        img-src 'self' data: blob: https://*.dimensions.ai https://*.scite.ai https://*.plu.mx https://*.cloudfront.net;
+        connect-src 'self' https://eutils.ncbi.nlm.nih.gov https://www.ebi.ac.uk https://api.openalex.org https://export.arxiv.org https://huggingface.co https://*.dimensions.ai https://*.scite.ai https://*.plu.mx https://*.cloudfront.net;
+        frame-src 'none';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='128' fill='%231a1b26'/%3E%3Cpath fill='%238be9fd' d='M512.859,209.16c16.77.57,26.93,10.39,34.82,23.3,11.47,18.76,22.72,37.65,34.05,56.5,33.91,56.39,67.83,112.78,101.73,169.17,9.18,15.28,18.3,30.59,27.42,45.9.82,1.37,2.14,2.63,1.63,4.54-1.45,1.2-3.18.76-4.78.76-25.33.04-50.66-.03-75.98.1-3.59.02-5.75-1.13-7.61-4.25-34.96-58.86-70.02-117.66-105.07-176.46-2.95-4.94-5.99-9.83-9.48-15.55-6.14,10.3-11.77,19.69-17.37,29.11-39.41,66.29-78.82,132.58-118.23,198.88-13.87,23.34-27.77,46.66-41.58,70.03-1.56,2.64-3.21,4.27-6.6,4.26-25.16-.11-50.32-.05-75.48-.06-.79,0-1.58-.2-2.24-.29-.82-1.76.22-2.8.88-3.9,48.76-81.09,97.52-162.18,146.29-243.27,27.56-45.82,55.1-91.65,82.74-137.43,7.79-12.91,18.74-21.03,34.86-21.33Z'/%3E%3Cpath fill='%238be9fd' d='M783.46,624.6c27.22,45.37,54.25,90.42,81.24,135.38-2.23,1.97-4.14,1.37-5.89,1.37-25.82.05-51.65,0-77.47.14-3.21.02-5.13-.85-6.81-3.7-22.73-38.42-45.57-76.76-68.39-115.12-4.09-6.87-8.41-13.61-12.16-20.65-2.31-4.33-5.1-6.07-10.18-6.05-54.15.2-108.3.14-162.44.15-1.5,0-3,-.03-4.5-.04-2.51-.02-3.46-1.24-3.44-3.77.12-18.49.2-36.98.12-55.48-.01-3.56,1.49-4.74,4.76-4.67,8.82.18,17.65.41,26.47.41,58.98.04,117.96.03,176.94,0,4.16,0,8.34-.12,12.48-.5,4.2-.39,6.66,1.32,8.8,4.93,13.32,22.5,26.85,44.88,40.49,67.62Z'/%3E%3Cpath fill='%238be9fd' d='M299.96,665.86c-18.26,30.64-36.36,60.95-54.32,91.34-1.83,3.09-3.85,4.33-7.52,4.3-23.82-.17-47.64-.07-71.45-.11-2.09,0-4.31.52-6.22-.78-.63-1.78.51-2.95,1.25-4.19,18.85-31.41,37.75-62.78,56.49-94.24,1.88-3.16,4.3-3.6,7.47-3.59,21.65.06,43.31-.04,64.96.07,4.04.02,8.21-1.64,12.21.44.23,2.79-1.81,4.38-2.87,6.78Z'/%3E%3C/svg%3E" type="image/svg+xml">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="./external_provider/fontawesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+    
+    <!-- Transformers.js Preload (for local AI model inference) -->
+    <link rel="modulepreload" href="./external_provider/huggingface-transformers/3.8.0/transformers.min.js">
+    
+    <!-- Privacy-First: Using system fonts only (no external font loading) -->
+    
+    <!-- Early Theme Initialization (prevents flash of wrong theme) -->
+    <script>
+        (function() {
+            const saved = localStorage.getItem('vitai-theme');
+            if (saved) document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+    
+    <style>
+        /*
+            VITAI ATRIOM UI - Production Interface
+            desktop-like user interface for medical literature research
+        */
+        :root, [data-theme="dark"] {
+            --bg-desktop: #1a1b26;
+            --bg-window: #282a36;
+            --bg-input: #21222c;
+            --border-color: #44475a;
+            --title-bar: #21222c;
+            --accent-primary: #8be9fd;
+            --accent-secondary: #50fa7b;
+            --accent-warning: #ffb86c;
+            --accent-error: #ff5555;
+            --accent-purple: #bd93f9;
+            --accent-pink: #ff79c6;
+            --accent-success: #50fa7b;
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'SF Mono', 'Consolas', 'Liberation Mono', 'Menlo', monospace;
+            --text-primary: #f8f8f2;
+            --text-secondary: #bd93f9;
+            --text-muted: #6272a4;
+            --shadow-color: rgba(0,0,0,0.5);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            /* Boot screen theme variables */
+            --boot-bg: #000000;
+            --boot-text: #ffffff;
+            --boot-text-muted: #cccccc;
+            --boot-text-dim: #666666;
+        }
+
+        [data-theme="light"] {
+            --bg-desktop: #e8e8e8;
+            --bg-window: #ffffff;
+            --bg-input: #f5f5f5;
+            --border-color: #d0d0d0;
+            --title-bar: #f0f0f0;
+            --accent-primary: #0077b6;
+            --accent-secondary: #2e7d32;
+            --accent-warning: #f57c00;
+            --accent-error: #d32f2f;
+            --accent-purple: #7b1fa2;
+            --accent-pink: #c2185b;
+            --accent-success: #2e7d32;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5e35b1;
+            --text-muted: #666666;
+            --shadow-color: rgba(0,0,0,0.15);
+            /* Boot screen theme variables - light mode */
+            --boot-bg: #f5f5f5;
+            --boot-text: #1a1a1a;
+            --boot-text-muted: #444444;
+            --boot-text-dim: #888888;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-primary);
+            background-color: var(--bg-desktop);
+            background-image: 
+                linear-gradient(rgba(40, 42, 54, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(40, 42, 54, 0.5) 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+            height: 100vh;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* === Boot Screen === */
+        #boot-screen {
+            position: fixed; inset: 0;
+            background: var(--boot-bg);
+            z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            font-family: var(--font-mono);
+            color: var(--boot-text);
+            font-size: 0.9rem;
+            transition: opacity 0.8s ease-out, background 0.3s ease;
+        }
+        #boot-screen.hidden { opacity: 0; pointer-events: none; }
+        .boot-sequence { line-height: 1.8; max-width: 600px; }
+        .boot-sequence > div { opacity: 0; animation: fadeIn 0.4s forwards; }
+        .boot-line-accent { color: var(--accent-warning); }
+        .boot-line-purple { color: var(--accent-warning); opacity: 0.8; }
+        #progress-bar-container { margin-top: 1rem; }
+        #progress-bar { width: 0%; height: 4px; background: var(--accent-warning); border-radius: 2px; transition: width 1.5s ease-in-out; }
+        
+        /* Boot Consent Phase */
+        .boot-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 500px;
+            text-align: center;
+        }
+        .boot-logo {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+        }
+        .boot-consent { text-align: left; }
+        .boot-consent-title { color: var(--boot-text); font-size: 1.1rem; margin-bottom: 4px; text-align: center; }
+        .boot-consent-text { color: var(--boot-text-muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px; }
+        .boot-consent-notice { color: var(--accent-warning); font-size: 0.8rem; margin-bottom: 16px; }
+        .boot-consent-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; cursor: pointer; }
+        .boot-consent-check input { width: 16px; height: 16px; accent-color: var(--accent-warning); margin-top: 3px; }
+        .boot-consent-check span { color: var(--boot-text); font-size: 0.8rem; line-height: 1.5; }
+        .boot-consent-btn { background: transparent; border: 1px solid var(--accent-warning); color: var(--accent-warning); padding: 8px 24px; font-family: var(--font-mono); font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+        .boot-consent-btn:hover:not(:disabled) { background: var(--accent-warning); color: var(--boot-bg); }
+        .boot-consent-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .boot-consent-footer { margin-top: 16px; font-size: 0.7rem; color: var(--boot-text-dim); text-align: center; }
+        .boot-consent-footer a { color: var(--accent-primary); }
+
+        /* === Window System === */
+        .window {
+            position: absolute;
+            background-color: var(--bg-window);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 40px var(--shadow-color);
+            min-width: 320px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            resize: both;
+            overflow: hidden;
+            transition: opacity 0.25s, transform 0.25s;
+        }
+        .window.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; }
+        .window.maximized { 
+            position: fixed !important; 
+            top: 40px !important; left: 0 !important; 
+            width: 100vw !important; height: calc(100vh - 120px) !important;
+            border-radius: 0;
+            z-index: 500;
+        }
+        .window.minimized {
+            transform: scale(0.1) translateY(100vh);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .window.restoring {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .title-bar {
+            background: var(--title-bar);
+            padding: 8px 12px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--border-color);
+            user-select: none;
+        }
+        .title-bar h3 { font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .title-bar h3 i { color: var(--accent-primary); font-size: 0.9rem; }
+        .window-controls { display: flex; gap: 6px; }
+        .window-controls button {
+            background: none; border: none;
+            color: var(--text-muted);
+            width: 24px; height: 24px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.15s;
+        }
+        .window-controls button:hover { background: var(--border-color); color: var(--text-primary); }
+        .window-controls .close-btn:hover { background: var(--accent-error); color: white; }
+        
+        .window-body { 
+            flex: 1; 
+            padding: 12px; 
+            overflow: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+        .window-body::-webkit-scrollbar { width: 8px; }
+        .window-body::-webkit-scrollbar-track { background: transparent; }
+        .window-body::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        /* === Dock Bar (Unified Top Bar) === */
+        #dock {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            background: rgba(40, 42, 54, 0.95);
+            z-index: 9500;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .dock-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .dock-logo {
+            height: 48px;
+            width: auto;
+        }
+        .dock-logo svg {
+            height: 100%;
+            width: auto;
+        }
+        .dock-logo svg path {
+            fill: rgba(255, 255, 255, 0.95);
+        }
+        .dock-brand-text {
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        .dock-icons {
+            display: flex;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+        }
+        .dock-item {
+            width: 44px; height: 44px;
+            background: var(--bg-desktop);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.3rem;
+            position: relative;
+        }
+        /* Window Responsive Tweaks for Mobile */
+        @media (max-width: 1024px) {
+            .window {
+                width: 100% !important;
+                height: 100% !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+            .window-controls { display: none; }
+        }
+
+        .dock-item:hover { transform: translateY(-6px) scale(1.1); box-shadow: 0 6px 20px var(--shadow-color); }
+        .dock-item.active::after {
+            content: ''; position: absolute;
+            bottom: -6px; left: 50%; transform: translateX(-50%);
+            width: 5px; height: 5px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+        }
+        .dock-item.minimized::after {
+            background: var(--accent-warning);
+            animation: pulse 1.5s infinite;
+        }
+        .dock-item[data-badge]::before {
+            content: attr(data-badge);
+            position: absolute; top: -4px; right: -4px;
+            background: var(--accent-error);
+            color: white; font-size: 0.65rem; font-weight: 600;
+            min-width: 16px; height: 16px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 4px;
+        }
+        .dock-credits { display: none; } /* removed to make space for status items */
+
+        .dock-status-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        .dock-status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .dock-status-item:hover { color: rgba(255, 255, 255, 1); }
+        .dock-status-btn {
+            background: none; border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            transition: all 0.15s;
+        }
+        .dock-status-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+
+        /* Dock Responsive */
+        @media (max-width: 1024px) {
+            .dock-brand-text { font-size: 1rem; letter-spacing: 2px; display: none; }
+            .dock-logo { height: 40px; }
+            .dock-status-group span { display: none; } /* hide text on smaller screens */
+        }
+        @media (max-width: 768px) {
+            .dock-status-group { display: none; }
+            .dock-logo { height: 36px; }
+            #dock { justify-content: center; gap: 16px; }
+        }
+        @media (max-width: 480px) {
+            .dock-brand { display: none; }
+            .dock-icons { gap: 4px; padding: 4px 8px; }
+            .dock-item { width: 38px; height: 38px; font-size: 1.1rem; }
+            #dock { height: 56px; }
+        }
+
+        /* === Status Bar === */
+        #status-bar { 
+            display: none; /* Disabled as it is merged into Top Dock */
+            position: fixed; top: 0; left: 0; right: 0;
+            height: 28px;
+            background: var(--title-bar);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            z-index: 9500;
+        }
+        .status-left, .status-right { display: flex; align-items: center; gap: 16px; }
+        .status-item { display: flex; align-items: center; gap: 6px; }
+        .status-item i { font-size: 0.8rem; }
+        
+        #ai-status { display: flex; align-items: center; gap: 6px; }
+        #ai-status::before {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: background 0.3s;
+        }
+        #ai-status.idle::before { background: var(--accent-secondary); }
+        #ai-status.loading::before { background: var(--accent-warning); animation: pulse 1s infinite; }
+        #ai-status.busy::before { background: var(--accent-error); animation: pulse 0.5s infinite; }
+        #ai-status.ready::before { background: var(--accent-primary); }
+        
+        .status-btn {
+            background: none; border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        .status-btn:hover { background: var(--border-color); color: var(--text-primary); }
+
+        /* === Desktop === */
+        #desktop {
+            position: fixed;
+            top: 64px; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            background: var(--bg-desktop);
+        }
+        @media (max-width: 480px) {
+            #desktop { top: 56px; }
+        }
+
+        /* === Form Controls === */
+        .form-input, .form-select {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: border-color 0.15s;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        .form-input::placeholder { color: var(--text-muted); }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group { margin-bottom: 12px; }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            transition: background 0.15s;
+        }
+        .form-checkbox:hover { background: var(--bg-input); }
+        .form-checkbox input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+        .form-checkbox span { font-size: 0.85rem; }
+
+        /* === Buttons === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-desktop);
+        }
+        .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+        
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover:not(:disabled) { background: var(--text-muted); }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: var(--border-color);
+        }
+        .btn-ghost:hover:not(:disabled) { background: var(--bg-input); color: var(--text-primary); }
+        
+        .btn-sm { padding: 4px 10px; font-size: 0.75rem; }
+        .btn-lg { padding: 12px 24px; font-size: 1rem; }
+        .btn-block { width: 100%; }
+        .btn-icon { padding: 8px; width: 32px; height: 32px; }
+
+        /* === Filter Chips === */
+        .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-chip:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+        .filter-chip.active, .filter-chip:has(input:checked) {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-desktop);
+        }
+        .filter-chip input { display: none; }
+
+        /* === Custom Dropdown (ATRIOM UI) === */
+        .dropdown-filter {
+            position: relative;
+        }
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.15s;
+        }
+        .dropdown-trigger:hover { border-color: var(--accent-primary); }
+        .dropdown-trigger.open { border-color: var(--accent-primary); }
+        .dropdown-trigger .trigger-label { flex: 1; text-align: left; }
+        .dropdown-trigger .trigger-count {
+            background: var(--accent-primary);
+            color: var(--bg-desktop);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .dropdown-trigger .trigger-icon { color: var(--text-muted); transition: transform 0.2s; }
+        .dropdown-trigger.open .trigger-icon { transform: rotate(180deg); }
+        
+        .dropdown-menu-custom {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--bg-window);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 8px 24px var(--shadow-color);
+            z-index: 100;
+            display: none;
+            max-height: 280px;
+            overflow: hidden;
+        }
+        .dropdown-menu-custom.show { display: block; }
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .dropdown-header-btn {
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+        .dropdown-header-btn:hover { text-decoration: underline; }
+        .dropdown-header-btn.danger { color: var(--accent-error); }
+        .dropdown-items {
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .dropdown-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background 0.1s;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .dropdown-item-custom:last-child { border-bottom: none; }
+        .dropdown-item-custom:hover { background: var(--bg-input); }
+        .dropdown-item-custom input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+        .dropdown-item-custom span {
+            flex: 1;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+        .dropdown-item-custom.checked { background: rgba(139, 233, 253, 0.1); }
+
+        /* === Export Panel === */
+        .export-panel { padding: 12px; }
+        .export-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+            background: var(--bg-input);
+            border-radius: var(--radius-md);
+            padding: 4px;
+        }
+        .export-tab {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .export-tab:hover { color: var(--text-primary); }
+        .export-tab.active {
+            background: var(--bg-desktop);
+            color: var(--accent-primary);
+        }
+        .export-tab i { font-size: 0.8rem; }
+        
+        .export-selection-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: rgba(139, 233, 253, 0.08);
+            border: 1px solid rgba(139, 233, 253, 0.2);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            color: var(--accent-primary);
+        }
+        .export-selection-info i { margin-right: 6px; opacity: 0.7; }
+        
+        .export-format-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .export-format-grid.wide { grid-template-columns: repeat(2, 1fr); }
+        
+        .format-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .format-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+        .format-btn.active {
+            border-color: var(--accent-primary);
+            background: rgba(139, 233, 253, 0.1);
+            color: var(--accent-primary);
+        }
+        .format-btn i { font-size: 1rem; }
+        
+        .export-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+        }
+        .export-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+        .export-option:hover { color: var(--text-primary); }
+        .export-option input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--accent-primary);
+        }
+        
+        .export-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 14px 0;
+        }
+        
+        .export-action { margin-top: 12px; }
+        
+        .export-legal {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(80, 250, 123, 0.08);
+            border-radius: var(--radius-sm);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+        .export-legal i {
+            color: var(--accent-secondary);
+            font-size: 0.75rem;
+            margin-top: 1px;
+        }
+
+        /* === About Panel === */
+        .about-panel { overflow-y: auto; max-height: 100%; }
+        .about-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+        }
+        .about-badge i { font-size: 0.6rem; color: var(--accent-primary); }
+        
+        .about-version {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--border-color);
+            margin-top: 8px;
+        }
+
+        /* === Tabbed About Panel (consolidated) === */
+        .about-panel-tabbed {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        .about-header-compact {
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .about-disclaimer-strip {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 6px 8px;
+            margin: 6px 0;
+            background: rgba(255, 184, 108, 0.08);
+            border-left: 3px solid var(--accent-warning, #ffb86c);
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+        .about-disclaimer-strip i {
+            color: var(--accent-warning, #ffb86c);
+            font-size: 0.75rem;
+            margin-top: 1px;
+        }
+        .about-tabs {
+            display: flex;
+            gap: 2px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+        .about-tabs::-webkit-scrollbar { height: 3px; }
+        .about-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .about-tab:hover { color: var(--text-primary); }
+        .about-tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+        .about-tab i { font-size: 0.7rem; }
+        .about-tab-content-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 2px 8px;
+            min-height: 0;
+        }
+        .about-tab-pane {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .about-tab-pane p { margin: 0 0 8px; }
+        .about-tab-pane strong { color: var(--text-primary); }
+        .about-subhead {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin: 10px 0 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .about-subhead:first-child { margin-top: 0; }
+        .about-list {
+            margin: 0 0 8px;
+            padding-left: 16px;
+        }
+        .about-list li { margin-bottom: 3px; }
+        .about-list.small { font-size: 0.7rem; }
+        .about-link-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 0.72rem;
+        }
+        .about-link-grid a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .about-link-grid a:hover { text-decoration: underline; }
+        .about-share-row {
+            display: flex;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        .about-share-row a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .about-share-row a:hover { color: var(--accent-primary); }
+        .about-footer-compact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 6px;
+            margin-top: 4px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .about-footer-compact .about-version {
+            font-family: var(--font-mono);
+            color: var(--border-color);
+            margin: 0;
+        }
+
+        /* === Privacy Dashboard === */
+        .privacy-panel {
+            height: 100%;
+            overflow-y: auto;
+            padding: 12px;
+        }
+        .privacy-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .privacy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .privacy-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .privacy-header i {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+        }
+        .privacy-header h5 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        .privacy-section {
+            padding: 12px;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+        }
+        .privacy-section h6 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin: 0 0 8px 0;
+        }
+        .privacy-section h6 i { font-size: 0.8rem; }
+        .privacy-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .privacy-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        .privacy-list li i { width: 14px; text-align: center; }
+        .privacy-note {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+        .consent-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+        }
+        .consent-status.granted {
+            background: rgba(80, 250, 123, 0.1);
+            border: 1px solid rgba(80, 250, 123, 0.2);
+        }
+        .consent-status .status-icon {
+            font-size: 1rem;
+            color: var(--accent-success);
+        }
+        .consent-status .status-text {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .consent-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin: 8px 0 0 0;
+        }
+        .privacy-score {
+            text-align: center;
+        }
+        .score-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+        }
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-success);
+        }
+        .score-grade {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+        .score-description {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* === Terminal === */
+        .terminal-body {
+            background: #0d0d0d;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 12px;
+            height: 100%;
+            overflow-y: auto;
+        }
+        .terminal-line { margin-bottom: 4px; }
+        .terminal-prompt { color: var(--accent-secondary); }
+        .terminal-output { color: var(--text-primary); white-space: pre-wrap; }
+        .terminal-error { color: var(--accent-error); }
+        .terminal-info { color: var(--accent-primary); }
+        .terminal-input-line { display: flex; align-items: center; }
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+        }
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px; height: 1.2em;
+            background: var(--text-primary);
+            animation: blink 1s steps(1) infinite;
+        }
+
+        /* === Article Cards === */
+        .article-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            transition: all 0.15s;
+        }
+        .article-card:hover { border-color: var(--accent-primary); }
+        .article-card.selected { border-color: var(--accent-primary); background: rgba(139, 233, 253, 0.08); }
+        
+        /* Checkbox Selection */
+        .card-select {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+        }
+        .card-checkbox {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .card-select .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-desktop);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+        .card-checkbox:checked + .checkmark {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+        .card-checkbox:checked + .checkmark::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.6rem;
+            color: var(--bg-desktop);
+        }
+        .card-select:hover .checkmark { border-color: var(--accent-primary); }
+        
+        /* Card Content */
+        .card-content {
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+        .card-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 2px 5px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .badge-oa { background: var(--accent-secondary); color: var(--bg-desktop); }
+        .badge-fulltext { background: var(--accent-primary); color: var(--bg-desktop); }
+        .badge-type { background: var(--accent-purple); color: white; }
+        .badge-year { background: var(--border-color); color: var(--text-primary); }
+        
+        .card-title {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+        .meta-author { font-weight: 500; }
+        .meta-sep { color: var(--border-color); }
+        .meta-journal { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .meta-cite { display: flex; align-items: center; gap: 3px; }
+        .meta-cite i { font-size: 0.6rem; opacity: 0.7; }
+        
+        /* Selection Indicator */
+        .selection-indicator {
+            font-size: 0.75rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        /* === Article Detail === */
+        .paper-article { padding: 16px; }
+        .paper-title { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
+        .paper-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .meta-badge, .meta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .meta-link:hover { background: var(--border-color); color: var(--text-primary); }
+        .meta-oa { background: var(--accent-secondary); color: var(--bg-desktop); }
+        .meta-closed { background: var(--accent-error); color: white; }
+        
+        .paper-section { margin-bottom: 20px; }
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .section-content { font-size: 0.9rem; line-height: 1.6; color: var(--text-primary); }
+
+        /* === AI Summary === */
+        .ai-summary-container {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+        .ai-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .ai-summary-header h6 { font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+        .ai-summary-content { font-size: 0.9rem; line-height: 1.6; }
+        .ai-disclaimer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* === Empty States === */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 3rem; margin-bottom: 16px; opacity: 0.3; }
+        .empty-state h4 { font-size: 1rem; margin-bottom: 8px; color: var(--text-primary); }
+        .empty-state p { font-size: 0.85rem; max-width: 300px; }
+
+        /* === Skeleton Loading === */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-input) 25%, var(--border-color) 50%, var(--bg-input) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+        .skeleton-card { padding: 12px; margin-bottom: 8px; }
+        .skeleton-title { height: 1em; margin-bottom: 8px; }
+        .skeleton-text { height: 0.8em; }
+
+        /* === Scrollable Lists === */
+        .scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-track { background: transparent; }
+        .scroll-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+        /* === Animations === */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .fade-in { animation: fadeIn 0.3s forwards; }
+        .spinner { animation: spin 1s linear infinite; }
+
+        /* === Toast Notifications === */
+        #toast-container {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .toast {
+            padding: 12px 16px;
+            background: var(--bg-window);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 20px var(--shadow-color);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s;
+        }
+        .toast-success { border-left: 3px solid var(--accent-secondary); }
+        .toast-error { border-left: 3px solid var(--accent-error); }
+        .toast-warning { border-left: 3px solid var(--accent-warning); }
+        .toast-info { border-left: 3px solid var(--accent-primary); }
+
+        /* === Utility Classes === */
+        .d-flex { display: flex; }
+        .d-none { display: none !important; }
+        .flex-column { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-1 { gap: 4px; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .p-2 { padding: 8px; }
+        .p-3 { padding: 12px; }
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-muted); }
+        .text-accent { color: var(--accent-primary); }
+        .text-success { color: var(--accent-secondary); }
+        .text-error { color: var(--accent-error); }
+        .font-mono { font-family: var(--font-mono); }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+        /* === Paper Detail Styles (for TemplateArticleCard) === */
+        .paper-article { padding: 16px; }
+        .paper-title { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin-bottom: 12px; color: var(--text-primary); }
+        .paper-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+        .meta-badge, .meta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .meta-link:hover { background: var(--border-color); color: var(--text-primary); }
+        .meta-oa { background: var(--accent-secondary); color: var(--bg-desktop); }
+        .meta-closed { background: var(--accent-error); color: white; }
+        .meta-type { background: var(--accent-purple); color: white; }
+        .meta-citations { background: var(--accent-warning); color: var(--bg-desktop); }
+        .meta-id { font-family: var(--font-mono); font-size: 0.7rem; }
+        .meta-pdf { background: var(--accent-error); color: white; }
+
+        .paper-authors { margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .author-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        .author-name-link { color: var(--text-primary); text-decoration: none; }
+        .author-name-link:hover { color: var(--accent-primary); }
+        .author-links { display: flex; gap: 4px; }
+        .author-social-link { color: var(--text-muted); font-size: 0.7rem; }
+        .author-social-link:hover { color: var(--accent-primary); }
+
+        .paper-ai-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .paper-summary {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .summary-placeholder { color: var(--text-muted); font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .summary-content { font-size: 0.9rem; line-height: 1.6; }
+        .summary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+        .summary-badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 10px; background: var(--accent-primary); color: var(--bg-desktop); }
+        .summary-disclaimer { font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+
+        .paper-section { margin-bottom: 20px; }
+        .paper-section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .paper-abstract { font-size: 0.9rem; line-height: 1.7; color: var(--text-primary); }
+
+        .paper-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .keyword-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .keyword-tag:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        .keyword-more { cursor: pointer; background: var(--border-color); }
+        .keyword-hidden { display: none; }
+
+        .paper-share { margin-bottom: 16px; }
+        .share-title { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .social-sharing { background: var(--bg-input); border-radius: var(--radius-md); padding: 12px; }
+        .social-post-preview { background: var(--bg-desktop); padding: 10px; border-radius: var(--radius-sm); margin-bottom: 8px; font-size: 0.85rem; }
+        .social-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .paper-metrics { margin-bottom: 16px; }
+        .metrics-loading { font-size: 0.8rem; color: var(--text-muted); }
+        
+        /* === Badges Grid (Metrics) === */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .badge-cell {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .badge-content { width: 100%; }
+        .badge-content img,
+        .badge-content span[data-badge-type] {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Altmetric donut */
+        .altmetric-embed { display: inline-block; }
+        /* Dimensions badge */
+        .__dimensions_badge_embed__ { display: inline-block; }
+        /* PlumX */
+        .plumx-widget { display: inline-block; }
+        /* Scite */
+        .scite-badge { display: inline-flex; align-items: center; justify-content: center; }
+
+        .paper-expand {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 6px;
+            transition: box-shadow 0.15s ease;
+        }
+        .paper-expand:hover { box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .paper-expand summary {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .paper-expand summary::-webkit-details-marker { display: none; }
+        .paper-expand summary::before { content: '▶'; font-size: 0.55rem; transition: transform 0.2s ease; color: var(--text-muted); }
+        .paper-expand[open] summary::before { transform: rotate(90deg); }
+        .paper-expand summary i { color: var(--accent-primary); font-size: 0.9rem; }
+        .expand-content { padding: 12px; border-top: 1px solid var(--border-color); max-height: 400px; overflow-y: auto; }
+        .loading-placeholder { font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* Title Bar Back Button (for Detail window) */
+        .title-bar-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+            padding: 0 8px;
+            margin-right: 8px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .title-bar-back-btn:hover {
+            background: var(--bg-input);
+            color: var(--accent-primary);
+        }
+        .title-bar-back-btn i { font-size: 0.65rem; }
+        .title-bar-back-btn span { letter-spacing: 0.02em; }
+        
+        /* Copy Link Button in Metadata */
+        .meta-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+        .meta-copy-btn:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+        .meta-copy-btn i { font-size: 0.65rem; }
+
+        .paper-footer {
+            display: flex;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 16px;
+        }
+        .return-btn, .copy-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .return-btn:hover, .copy-link-btn:hover { background: var(--border-color); }
+        .return-btn { background: var(--accent-primary); color: var(--bg-desktop); border-color: var(--accent-primary); }
+        .return-btn:hover { filter: brightness(1.1); }
+
+        /* === Form Bootstrap Compatibility === */
+        .form-select { 
+            width: 100%;
+            padding: 6px 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+        .form-select:focus { outline: none; border-color: var(--accent-primary); }
+        .form-select-sm { padding: 4px 8px; font-size: 0.75rem; }
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+        .form-control:focus { outline: none; border-color: var(--accent-primary); }
+        .input-group { display: flex; }
+        .input-group .form-control { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+        .input-group .btn { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+        /* === Bootstrap utility compatibility === */
+        .small { font-size: 0.85rem; }
+        .me-1 { margin-right: 4px; }
+        .me-2 { margin-right: 8px; }
+        .ms-1 { margin-left: 4px; }
+        .ms-2 { margin-left: 8px; }
+        .flex-1, .flex-grow-1 { flex: 1; }
+        .h-100 { height: 100%; }
+        .overflow-auto { overflow: auto; }
+        .border-top { border-top: 1px solid var(--border-color); }
+        .rounded { border-radius: var(--radius-md); }
+        .bg-body-tertiary { background: var(--bg-input); }
+        .text-warning { color: var(--accent-warning); }
+        .bg-warning-subtle { background: rgba(255, 184, 108, 0.1); }
+        .border-warning-subtle { border-color: rgba(255, 184, 108, 0.3); }
+
+        /* === AI Bar Styles === */
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+        .ai-status.status-ready .status-dot { background: var(--accent-secondary); }
+        .ai-status.status-loading .status-dot { background: var(--accent-warning); animation: pulse 1s infinite; }
+        .ai-status.status-idle .status-dot { background: var(--text-muted); }
+        .status-label { color: var(--text-muted); }
+
+        .ai-method-select { flex: 1; max-width: 180px; }
+        .ai-method-select select { width: 100%; }
+
+        .ai-actions { display: flex; gap: 6px; }
+        .ai-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .ai-btn:hover { background: var(--border-color); }
+        .ai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .ai-btn-load { background: var(--accent-warning); color: var(--bg-desktop); border-color: var(--accent-warning); }
+        .ai-btn-load:hover { filter: brightness(1.1); }
+        .ai-btn-generate { background: var(--accent-primary); color: var(--bg-desktop); border-color: var(--accent-primary); }
+        .ai-btn-generate:hover { filter: brightness(1.1); }
+        .ai-btn-settings { padding: 6px 8px; }
+
+        /* === Social Share Styles === */
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.15s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-dark { background: #1a1a1a; color: white; }
+        .btn-dark:hover { background: #333; }
+        .btn-outline-secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-primary); }
+        .btn-outline-secondary:hover { background: var(--bg-input); }
+        .share-btn-facebook { background: #1877f2; color: white; }
+        .share-btn-facebook:hover { filter: brightness(1.1); }
+        .char-count { font-size: 0.75rem; }
+        .char-count.text-danger { color: var(--accent-error); }
+        .position-relative { position: relative; }
+
+        /* === Alert Styles (for AI warnings) === */
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        .alert-warning { background: rgba(255, 184, 108, 0.15); border: 1px solid var(--accent-warning); color: var(--text-primary); }
+        .alert-danger { background: rgba(255, 85, 85, 0.15); border: 1px solid var(--accent-error); color: var(--text-primary); }
+        .alert-info { background: rgba(139, 233, 253, 0.15); border: 1px solid var(--accent-primary); color: var(--text-primary); }
+        .alert-success { background: rgba(80, 250, 123, 0.15); border: 1px solid var(--accent-secondary); color: var(--text-primary); }
+
+        /* === Spinner Styles === */
+        .spinner-border {
+            display: inline-block;
+            width: 1rem; height: 1rem;
+            border: 2px solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+        .spinner-border-sm { width: 0.75rem; height: 0.75rem; border-width: 1.5px; }
+        .text-primary { color: var(--accent-primary); }
+
+        /* === Badge Styles (Bootstrap compat) === */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-radius: 10px;
+        }
+        .badge.bg-primary { background: var(--accent-primary); color: var(--bg-desktop); }
+        .badge.bg-secondary { background: var(--border-color); color: var(--text-primary); }
+        .badge.bg-success { background: var(--accent-secondary); color: var(--bg-desktop); }
+        .badge.bg-warning { background: var(--accent-warning); color: var(--bg-desktop); }
+        .badge.bg-danger { background: var(--accent-error); color: white; }
+        .badge.bg-info { background: var(--accent-primary); color: var(--bg-desktop); }
+
+        /* === Progress Bar === */
+        .progress {
+            height: 6px;
+            background: var(--bg-input);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-primary);
+            transition: width 0.3s;
+        }
+        .progress-bar-striped {
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+        }
+        .progress-bar-animated { animation: progress-bar-stripes 1s linear infinite; }
+        @keyframes progress-bar-stripes { from { background-position: 1rem 0; } to { background-position: 0 0; } }
+
+        /* === Generating Feedback === */
+        .generating-feedback { animation: fadeIn 0.3s; }
+
+        /* === Additional Bootstrap utilities === */
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-4 { padding-top: 16px; padding-bottom: 16px; }
+        .px-3 { padding-left: 12px; padding-right: 12px; }
+        .fw-bold { font-weight: 600; }
+        .opacity-75 { opacity: 0.75; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .btn-link { background: none; border: none; color: var(--accent-primary); cursor: pointer; padding: 0; text-decoration: none; }
+        .btn-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- Boot Screen (includes Consent Phase) -->
+    <div id="boot-screen">
+        <div class="boot-container">
+            <!-- Persistent Logo -->
+            <svg class="boot-logo" viewBox="0 0 1024 1024" id="boot-logo">
+                <path fill="var(--text-primary)" d="M512.859375,209.160416 C529.632812,209.727448 539.789062,219.549484 547.678894,232.456696 C559.146973,251.217575 570.396362,270.112152 581.729309,288.955566 C615.642822,345.343872 649.559875,401.730042 683.456787,458.128326 C692.637634,473.403534 701.762268,488.712616 710.879211,504.026062 C711.696594,505.399017 713.019165,506.656494 712.509155,508.561798 C711.057251,509.767090 709.327332,509.325653 707.727295,509.327850 C682.399902,509.362915 657.072144,509.296265 631.745361,509.429688 C628.151855,509.448608 625.990234,508.299744 624.135681,505.177917 C589.170532,446.320740 554.111084,387.519531 519.057983,328.714630 C516.111633,323.771729 513.070496,318.885254 509.580414,313.164612 C503.436432,323.459930 497.810425,332.856812 492.213470,342.270966 C452.801636,408.561981 413.396240,474.856750 373.987915,541.149780 C360.114929,564.487000 346.212860,587.807068 332.402100,611.181091 C330.840790,613.823547 329.195526,615.451050 325.803741,615.436279 C300.643433,615.326721 275.482391,615.387695 250.321564,615.376343 C249.530319,615.375977 248.739151,615.172668 248.085602,615.082825 C247.268921,613.327454 248.305496,612.285095 248.968399,611.182617 C297.725159,530.090942 346.487030,449.002380 395.258972,367.919891 C422.820038,322.100067 450.359283,276.267029 477.995270,230.492447 C485.788757,217.583786 496.740173,209.463943 512.859375,209.160416 z"/>
+                <path fill="var(--text-primary)" d="M783.456909,624.602051 C810.674744,669.971558 837.711426,715.024780 864.692139,759.984619 C862.466370,761.959167 860.552124,761.353699 858.805542,761.357178 C832.980957,761.409485 807.155945,761.353516 781.331970,761.490112 C778.125366,761.507080 776.202881,760.634216 774.517761,757.785706 C751.791687,719.368774 728.943604,681.024048 706.126038,642.661316 C702.040955,635.793091 697.716125,629.052551 693.961548,622.008118 C691.654480,617.679443 688.863586,615.938721 683.784668,615.957336 C629.636841,616.155945 575.488098,616.095459 521.339600,616.103577 C519.840393,616.103821 518.341248,616.074646 516.842041,616.061401 C514.336731,616.039185 513.388733,614.818420 513.404724,612.287903 C513.521301,593.795837 513.609009,575.302795 513.531006,556.810852 C513.515991,553.253296 515.006042,552.067932 518.275818,552.135925 C527.100098,552.319580 535.925903,552.543884 544.751160,552.549683 C603.731384,552.588318 662.711609,552.583923 721.691833,552.556580 C725.851562,552.554626 730.027100,552.431091 734.166382,552.049988 C738.363220,551.663574 740.827087,553.374390 742.962769,556.982666 C756.282349,579.486938 769.814270,601.865540 783.456909,624.602051 z"/>
+                <path fill="var(--text-primary)" d="M299.961182,665.856934 C281.702789,696.500183 263.601044,726.805725 245.639999,757.194397 C243.810791,760.289246 241.789597,761.521362 238.122910,761.494934 C214.305511,761.322876 190.486267,761.417175 166.667725,761.373596 C164.575668,761.369812 162.353531,761.893555 160.448959,760.582397 C159.821136,758.804016 160.953217,757.637939 161.699997,756.393433 C180.545868,724.987610 199.450439,693.616699 218.194260,662.150146 C220.076553,658.990173 222.492157,658.555786 225.669159,658.564636 C247.322250,658.625122 268.975952,658.523682 290.628571,658.635986 C294.666687,658.656921 298.842133,657.000549 302.836060,659.075806 C303.062531,661.861694 301.020966,663.456238 299.961182,665.856934 z"/>
+            </svg>
+            <div class="boot-consent-title" id="boot-title">VITAI v3.0</div>
+            
+            <!-- Consent Phase -->
+            <div class="boot-consent" id="boot-consent">
+                <p class="boot-consent-text">
+                    Privacy-first research tool. All processing runs locally in your browser.<br>
+                    No data collection. No tracking. No analytics.
+                </p>
+                <p class="boot-consent-notice">
+                    ⚠ Not a medical device. AI summaries are experimental. Verify independently.
+                </p>
+                
+                <!-- Step 1: Regulation Selector (REQUIRED - radio buttons for transparency) -->
+                <div class="boot-regulation-select" style="margin-bottom: 16px;">
+                    <label style="display: block; color: var(--boot-text-muted); font-size: 0.75rem; margin-bottom: 8px; font-weight: 600;">
+                        <i class="fas fa-shield-alt" style="margin-right: 4px;"></i>Step 1: Select your data protection framework <span style="color: #f38ba8;">*</span>
+                    </label>
+                    <div id="consent-regulation-group" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--boot-line); border-radius: 6px; background: rgba(0,0,0,0.2);">
+                        <label class="boot-radio-option" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s;">
+                            <input type="radio" name="consent-regulation" value="baseline" onchange="window.updateConsentButton()" style="width: 16px; height: 16px; accent-color: #89b4fa;">
+                            <span style="color: var(--boot-text); font-size: 0.85rem;"><i class="fas fa-globe" style="width: 16px; margin-right: 6px; color: #89b4fa;"></i>Baseline Privacy Standards (Global)</span>
+                        </label>
+                        <label class="boot-radio-option" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s;">
+                            <input type="radio" name="consent-regulation" value="gdpr" onchange="window.updateConsentButton()" style="width: 16px; height: 16px; accent-color: #89b4fa;">
+                            <span style="color: var(--boot-text); font-size: 0.85rem;"><i class="fas fa-flag" style="width: 16px; margin-right: 6px; color: #a6e3a1;"></i>GDPR - EU General Data Protection</span>
+                        </label>
+                        <label class="boot-radio-option" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s;">
+                            <input type="radio" name="consent-regulation" value="ukgdpr" onchange="window.updateConsentButton()" style="width: 16px; height: 16px; accent-color: #89b4fa;">
+                            <span style="color: var(--boot-text); font-size: 0.85rem;"><i class="fas fa-crown" style="width: 16px; margin-right: 6px; color: #cba6f7;"></i>UK GDPR - UK Data Protection</span>
+                        </label>
+                        <label class="boot-radio-option" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s;">
+                            <input type="radio" name="consent-regulation" value="hipaa" onchange="window.updateConsentButton()" style="width: 16px; height: 16px; accent-color: #89b4fa;">
+                            <span style="color: var(--boot-text); font-size: 0.85rem;"><i class="fas fa-hospital" style="width: 16px; margin-right: 6px; color: #f38ba8;"></i>HIPAA - US Healthcare Privacy</span>
+                        </label>
+                        <label class="boot-radio-option" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: background 0.2s;">
+                            <input type="radio" name="consent-regulation" value="ccpa" onchange="window.updateConsentButton()" style="width: 16px; height: 16px; accent-color: #89b4fa;">
+                            <span style="color: var(--boot-text); font-size: 0.85rem;"><i class="fas fa-landmark" style="width: 16px; margin-right: 6px; color: #fab387;"></i>CCPA - California Consumer Privacy</span>
+                        </label>
+                    </div>
+                    <div id="regulation-error" style="display: none; color: #f38ba8; font-size: 0.75rem; margin-top: 4px;">
+                        <i class="fas fa-exclamation-circle"></i> Please select a privacy framework to continue
+                    </div>
+                </div>
+                
+                <!-- Step 2: Agreement Checkbox (REQUIRED) -->
+                <label class="boot-consent-check" style="margin-bottom: 12px;">
+                    <span style="color: var(--boot-text-muted); font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 6px;">
+                        Step 2: Acknowledge responsibility <span style="color: #f38ba8;">*</span>
+                    </span>
+                    <div style="display: flex; align-items: flex-start; gap: 10px;">
+                        <input type="checkbox" id="consent-agree" onchange="window.updateConsentButton()" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #89b4fa;">
+                        <span>I understand and accept responsibility for verifying AI-generated information.</span>
+                    </div>
+                </label>
+                <div id="checkbox-error" style="display: none; color: #f38ba8; font-size: 0.75rem; margin-bottom: 8px; margin-top: -8px;">
+                    <i class="fas fa-exclamation-circle"></i> Please check the box to acknowledge
+                </div>
+                
+                <!-- Step 3: Accept Button (only enabled when Steps 1 & 2 complete) -->
+                <div style="margin-top: 16px;">
+                    <span style="color: var(--boot-text-muted); font-size: 0.75rem; font-weight: 600; display: block; margin-bottom: 6px;">
+                        Step 3: Confirm consent
+                    </span>
+                    <button class="boot-consent-btn" id="consent-continue" disabled style="opacity: 0.5; cursor: not-allowed;" onclick="window.acceptConsent()">
+                        [ ACCEPT & CONTINUE ]
+                    </button>
+                </div>
+                <div class="boot-consent-footer">
+                    <a href="https://github.com/nicevision" target="_blank" rel="noopener">Open Source</a> · The Adimension
+                </div>
+            </div>
+            
+            <!-- Boot Sequence (hidden until consent) -->
+            <div class="boot-sequence d-none" id="boot-sequence">
+                <div style="animation-delay: 0.3s;">VITAI BIOS v3.0 <span class="boot-line-accent">... OK</span></div>
+                <div style="animation-delay: 0.6s;">Initializing Client-Side Kernel...</div>
+                <div style="animation-delay: 0.9s;">Loading DEITY Framework <span class="boot-line-accent">[Data·Ethics·Informatics·Technology·YOU]</span></div>
+                <div style="animation-delay: 1.2s;" class="boot-line-purple"> </div>
+                <div style="animation-delay: 1.5s;">Mounting Data Sources <span class="boot-line-accent">... PubMed, EuropePMC, OpenAlex</span></div>
+                <div style="animation-delay: 1.8s;">Initializing AI Subsystem...</div>
+                <div style="animation-delay: 2.1s;">Privacy-First Mode <span class="boot-line-accent">... ACTIVE</span></div>
+                <div style="animation-delay: 2.4s;">Booting desktop-like user interface...</div>
+                <div id="progress-bar-container" style="animation-delay: 2.7s;"><div id="progress-bar"></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Status Bar (Removed, merged into dock) -->
+    
+    <!-- Desktop Container -->
+    <div id="desktop"></div>
+    
+    <!-- Dock Bar -->
+    <div id="dock">
+        <!-- Brand Section (Left) -->
+        <div class="dock-brand">
+            <div class="dock-logo" title="VITAI - Visual Intelligence for Therapeutic AI">
+                <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M512.859375,209.160416 C529.632812,209.727448 539.789062,219.549484 547.678894,232.456696 C559.146973,251.217575 570.396362,270.112152 581.729309,288.955566 C615.642822,345.343872 649.559875,401.730042 683.456787,458.128326 C692.637634,473.403534 701.762268,488.712616 710.879211,504.026062 C711.696594,505.399017 713.019165,506.656494 712.509155,508.561798 C711.057251,509.767090 709.327332,509.325653 707.727295,509.327850 C682.399902,509.362915 657.072144,509.296265 631.745361,509.429688 C628.151855,509.448608 625.990234,508.299744 624.135681,505.177917 C589.170532,446.320740 554.111084,387.519531 519.057983,328.714630 C516.111633,323.771729 513.070496,318.885254 509.580414,313.164612 C503.436432,323.459930 497.810425,332.856812 492.213470,342.270966 C452.801636,408.561981 413.396240,474.856750 373.987915,541.149780 C360.114929,564.487000 346.212860,587.807068 332.402100,611.181091 C330.840790,613.823547 329.195526,615.451050 325.803741,615.436279 C300.643433,615.326721 275.482391,615.387695 250.321564,615.376343 C249.530319,615.375977 248.739151,615.172668 248.085602,615.082825 C247.268921,613.327454 248.305496,612.285095 248.968399,611.182617 C297.725159,530.090942 346.487030,449.002380 395.258972,367.919891 C422.820038,322.100067 450.359283,276.267029 477.995270,230.492447 C485.788757,217.583786 496.740173,209.463943 512.859375,209.160416 z"/>
+                    <path d="M783.456909,624.602051 C810.674744,669.971558 837.711426,715.024780 864.692139,759.984619 C862.466370,761.959167 860.552124,761.353699 858.805542,761.357178 C832.980957,761.409485 807.155945,761.353516 781.331970,761.490112 C778.125366,761.507080 776.202881,760.634216 774.517761,757.785706 C751.791687,719.368774 728.943604,681.024048 706.126038,642.661316 C702.040955,635.793091 697.716125,629.052551 693.961548,622.008118 C691.654480,617.679443 688.863586,615.938721 683.784668,615.957336 C629.636841,616.155945 575.488098,616.095459 521.339600,616.103577 C519.840393,616.103821 518.341248,616.074646 516.842041,616.061401 C514.336731,616.039185 513.388733,614.818420 513.404724,612.287903 C513.521301,593.795837 513.609009,575.302795 513.531006,556.810852 C513.515991,553.253296 515.006042,552.067932 518.275818,552.135925 C527.100098,552.319580 535.925903,552.543884 544.751160,552.549683 C603.731384,552.588318 662.711609,552.583923 721.691833,552.556580 C725.851562,552.554626 730.027100,552.431091 734.166382,552.049988 C738.363220,551.663574 740.827087,553.374390 742.962769,556.982666 C756.282349,579.486938 769.814270,601.865540 783.456909,624.602051 z"/>
+                    <path d="M299.961182,665.856934 C281.702789,696.500183 263.601044,726.805725 245.639999,757.194397 C243.810791,760.289246 241.789597,761.521362 238.122910,761.494934 C214.305511,761.322876 190.486267,761.417175 166.667725,761.373596 C164.575668,761.369812 162.353531,761.893555 160.448959,760.582397 C159.821136,758.804016 160.953217,757.637939 161.699997,756.393433 C180.545868,724.987610 199.450439,693.616699 218.194260,662.150146 C220.076553,658.990173 222.492157,658.555786 225.669159,658.564636 C247.322250,658.625122 268.975952,658.523682 290.628571,658.635986 C294.666687,658.656921 298.842133,657.000549 302.836060,659.075806 C303.062531,661.861694 301.020966,663.456238 299.961182,665.856934 z"/>
+                </svg>
+            </div>
+            <span class="dock-brand-text">VITAI</span>
+        </div>
+        
+        <!-- Icons Section (Center) -->
+        <div class="dock-icons">
+            <div class="dock-item" data-window="search" title="Search & Filters">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="dock-item" data-window="articles" title="Article Results">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div class="dock-item" data-window="detail" title="Article Detail">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="dock-item" data-window="ai" title="AI Assistant">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="dock-item" data-window="export" title="Export & Share">
+                <i class="fas fa-download"></i>
+            </div>
+            <div class="dock-item" data-window="terminal" title="Terminal">
+                <i class="fas fa-terminal"></i>
+            </div>
+        </div>
+        
+        <!-- Status Section (Right) replacing old status bar and credits -->
+        <div class="dock-status-group">
+            <div class="dock-status-item" id="device-status" title="Device Capabilities">
+                <i class="fas fa-microchip" id="device-status-icon"></i>
+                <span id="device-tier-badge">Detecting...</span>
+            </div>
+            <div class="dock-status-item" id="vitai-privacy-indicator" title="Click to view privacy settings" onclick="window.showConsentInfo()">
+                <i class="fas fa-shield-alt" id="consent-status-icon"></i>
+                <span id="consent-status-text">Privacy</span>
+            </div>
+            <div class="dock-status-item" id="network-status">
+                <i class="fas fa-wifi" id="network-status-icon"></i>
+                <span id="network-status-text">Online</span>
+            </div>
+            <button class="dock-status-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+            <button class="dock-status-btn" onclick="window.VITAI_OS.openWindow('about')" title="About VITAI">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Window Template -->
+    <template id="window-template">
+        <div class="window hidden">
+            <div class="title-bar">
+                <h3><i></i><span class="window-title-text"></span></h3>
+                <div class="window-controls">
+                    <button class="minimize-btn" title="Minimize"><i class="fas fa-minus"></i></button>
+                    <button class="maximize-btn" title="Maximize"><i class="fas fa-expand"></i></button>
+                    <button class="close-btn" title="Close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="window-body"></div>
+        </div>
+    </template>
+    
+    <!-- Search Window Content -->
+    <template id="search-window-content">
+        <div class="search-panel">
+            <!-- Journal Selection -->
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-book me-1"></i>Journals</label>
+                <div class="dropdown-filter" id="journal-dropdown">
+                    <button type="button" class="dropdown-trigger" onclick="window.toggleJournalDropdown(this)">
+                        <i class="fas fa-filter" style="color: var(--accent-primary);"></i>
+                        <span class="trigger-label">Select Journals</span>
+                        <span class="trigger-count" id="journal-count-badge">9</span>
+                        <i class="fas fa-chevron-down trigger-icon"></i>
+                    </button>
+                    <div class="dropdown-menu-custom" id="journal-dropdown-menu">
+                        <div class="dropdown-header">
+                            <button type="button" class="dropdown-header-btn" onclick="window.toggleAllJournals(true)">Select All</button>
+                            <button type="button" class="dropdown-header-btn danger" onclick="window.toggleAllJournals(false)">Clear</button>
+                        </div>
+                        <div class="dropdown-items">
+                            <label class="dropdown-item-custom checked">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"Eur Heart J Imaging Methods Pract"' checked>
+                                <span>EHJ: Imaging Methods & Practice</span>
+                            </label>
+                            <label class="dropdown-item-custom">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"Int J Cardiovasc Imaging"'>
+                                <span>Int J CV Imaging</span>
+                            </label>
+                            <label class="dropdown-item-custom checked">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"Eur Heart J Cardiovasc Imaging"' checked>
+                                <span>EHJ: CV Imaging</span>
+                            </label>
+                            <label class="dropdown-item-custom checked">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"JACC Cardiovasc Imaging"' checked>
+                                <span>JACC: CV Imaging</span>
+                            </label>
+                            <label class="dropdown-item-custom">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"Circ Cardiovasc Imaging"'>
+                                <span>Circ: CV Imaging</span>
+                            </label>
+                            <label class="dropdown-item-custom checked">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"J Cardiovasc Magn Reson"' checked>
+                                <span>J CV Magnetic Resonance</span>
+                            </label>
+                            <label class="dropdown-item-custom">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"J Am Soc Echocardiogr"'>
+                                <span>J Am Soc Echocardiography</span>
+                            </label>
+                            <label class="dropdown-item-custom">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"J Cardiovasc Comput Tomogr"'>
+                                <span>J CV Computed Tomography</span>
+                            </label>
+                            <label class="dropdown-item-custom">
+                                <input type="checkbox" class="journal-checkbox" value='JOURNAL:"Radiol Cardiothorac Imaging"'>
+                                <span>Radiology: Cardiothoracic</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Publication Types -->
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-tags me-1"></i>Publication Types</label>
+                <div class="chip-group" id="pubtype-filters">
+                    <label class="filter-chip">
+                        <input type="checkbox" class="pubtype-checkbox" value="original">
+                        <span>Original Research</span>
+                    </label>
+                    <label class="filter-chip active">
+                        <input type="checkbox" class="pubtype-checkbox" value="review" checked>
+                        <span>Reviews</span>
+                    </label>
+                    <label class="filter-chip">
+                        <input type="checkbox" class="pubtype-checkbox" value="case">
+                        <span>Case Reports</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Availability Filter -->
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-unlock-alt me-1"></i>Availability</label>
+                <div class="chip-group" id="availability-filters">
+                    <label class="filter-chip active">
+                        <input type="checkbox" class="availability-checkbox" value="open-access" checked>
+                        <span><i class="fas fa-lock-open text-success me-1"></i>Open Access</span>
+                    </label>
+                    <label class="filter-chip active">
+                        <input type="checkbox" class="availability-checkbox" value="has-fulltext" checked>
+                        <span><i class="fas fa-file-alt text-primary me-1"></i>On EuroPMC</span>
+                    </label>
+                    <label class="filter-chip">
+                        <input type="checkbox" class="availability-checkbox" value="abstract-only">
+                        <span><i class="fas fa-file-lines text-secondary me-1"></i>Abstract Only</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Article Count -->
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-hashtag me-1"></i>Articles to Load</label>
+                <div class="d-flex align-center gap-2">
+                    <button class="btn btn-ghost btn-sm" onclick="adjustArticleCount(-5)">-5</button>
+                    <input type="number" id="article-count" class="form-input" style="width: 80px; text-align: center;" value="10" min="1" max="999">
+                    <button class="btn btn-ghost btn-sm" onclick="adjustArticleCount(5)">+5</button>
+                </div>
+            </div>
+            
+            <!-- Preview Count -->
+            <div class="form-group">
+                <div class="d-flex align-center justify-between p-2" style="background: var(--bg-input); border-radius: var(--radius-sm);">
+                    <span class="text-muted">Available:</span>
+                    <span id="total-hits-count" class="text-accent font-mono">—</span>
+                </div>
+            </div>
+            
+            <!-- Search Button -->
+            <button class="btn btn-primary btn-block btn-lg" id="load-publications-btn">
+                <i class="fas fa-search"></i>
+                <span>Search Publications</span>
+            </button>
+        </div>
+    </template>
+    
+    <!-- Articles Window Content -->
+    <template id="articles-window-content">
+        <div class="articles-panel d-flex flex-column" style="height: 100%;">
+            <!-- Header -->
+            <div class="d-flex align-center justify-between mb-3">
+                <div class="d-flex align-center gap-2">
+                    <span class="text-muted">Results:</span>
+                    <span id="article-count-display" class="text-accent font-mono">0</span>
+                    <span id="selection-count" class="selection-indicator d-none">
+                        (<span id="selected-count">0</span> selected)
+                    </span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-ghost btn-sm" id="select-all-btn" title="Select All" onclick="window.articleCard?.selectAll()">
+                        <i class="fas fa-check-double"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="clear-selection-btn" title="Clear Selection" onclick="window.articleCard?.clearSelection()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="filter-toggle-btn" onclick="window.filterBar?.toggle()">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.VITAI_OS.openWindow('export')">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filter Bar Container -->
+            <div id="filter-bar-container" style="display: none;"></div>
+            
+            <!-- Timeline Chart Container (collapsible) -->
+            <div id="timeline-chart-section" class="d-none">
+                <div class="d-flex align-center justify-between p-2" style="background: var(--bg-elevated); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+                    <span class="text-muted" style="font-size: 0.75rem;"><i class="fas fa-chart-bar me-1"></i>Publication Timeline</span>
+                    <button class="btn btn-ghost btn-xs" onclick="document.getElementById('timeline-chart-container').classList.toggle('d-none')">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div id="timeline-chart-container" style="max-height: 120px; overflow: hidden;"></div>
+            </div>
+            
+            <!-- Article List -->
+            <div id="article-list-container" class="scroll-container">
+                <div class="empty-state" id="articles-empty-state">
+                    <i class="fas fa-search"></i>
+                    <h4>No Articles Yet</h4>
+                    <p>Configure your search filters and click "Search Publications" to find articles.</p>
+                </div>
+            </div>
+            
+            <!-- Load More -->
+            <div id="load-more-container" class="d-none mt-2 text-center">
+                <button class="btn btn-ghost btn-sm" id="load-more-btn" onclick="window.VITAI?.searchController?.loadMoreArticles()">
+                    <i class="fas fa-plus-circle"></i><span>Load More</span>
+                </button>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Detail Window Content -->
+    <template id="detail-window-content">
+        <div id="pane-vitai" class="detail-panel" style="height: 100%;">
+            <div class="empty-state" id="vitai-empty-state">
+                <i class="fas fa-file-alt"></i>
+                <h4>Select an Article</h4>
+                <p>Click on an article from the results to view its details here.</p>
+            </div>
+            <div id="vitai-content" class="d-none"></div>
+        </div>
+    </template>
+    
+    <!-- AI Window Content -->
+    <template id="ai-window-content">
+        <div class="ai-panel">
+            <!-- Model Selection -->
+            <div class="form-group">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label mb-0"><i class="fas fa-microchip me-1"></i>AI Model</label>
+                    <span class="badge bg-success" style="font-size: 0.65rem;" id="model-recommended-badge"><i class="fas fa-shield-alt"></i> Safe for Medical</span>
+                </div>
+                <select id="ai-model-selector" class="form-select">
+                      <optgroup label="Dedicated Summarization (Recommended)" id="recommended-models-group"></optgroup>
+                      <optgroup label="Experimental LLMs (Generative)" id="experimental-models-group" disabled class="experimental-hidden"></optgroup>
+                  </select>
+                <div class="form-text small mt-1" id="device-warning-text" style="display: none; color: var(--bs-warning);">
+                    <i class="fas fa-exclamation-triangle"></i> Heavy models disabled due to hardware constraints.
+                </div>
+            </div>
+            
+            <!-- Model Status -->
+            <div class="form-group">
+                <div class="d-flex align-center justify-between p-3" style="background: var(--bg-input); border-radius: var(--radius-md);">
+                    <div class="d-flex align-center gap-2">
+                        <i class="fas fa-circle-notch" id="ai-panel-status-icon"></i>
+                        <span id="ai-panel-status-text">Not Loaded</span>
+                    </div>
+                    <span id="ai-panel-progress-text" class="text-muted font-mono">0%</span>
+                </div>
+                <div class="mt-2" style="height: 4px; background: var(--bg-input); border-radius: 2px; overflow: hidden;">
+                    <div id="ai-panel-progress-bar" style="width: 0%; height: 100%; background: var(--accent-primary); transition: width 0.3s;"></div>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="d-flex gap-2 mb-3">
+                <button class="btn btn-primary flex-1" id="ai-init-btn" onclick="initializeAIModel()">
+                    <i class="fas fa-play"></i> Initialize
+                </button>
+                <button class="btn btn-ghost" id="ai-reset-btn" onclick="resetAISystem()">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            
+            <!-- Experimental Mode -->
+            <div class="form-group mt-3">
+                <label class="form-checkbox">
+                    <input type="checkbox" id="enable-experimental-models">
+                    <span><i class="fas fa-flask me-1"></i>Show Experimental LLM Models</span>
+                </label>
+                <p class="text-muted mt-1" style="font-size: 0.75rem;">
+                    ⚠️ LLMs may hallucinate medical information. BART models are recommended for clinical literature.
+                </p>
+                <div class="alert alert-warning small py-1 px-2 mt-2 d-none" id="experimental-warning-banner" role="alert">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Experimental mode active. Verify AI outputs against source literature.
+                </div>
+            </div>
+            
+            
+        </div>
+    </template>
+    
+    <!-- Export Window Content -->
+    <template id="export-window-content">
+        <div class="export-panel">
+            <!-- Export Mode Tabs -->
+            <div class="export-tabs">
+                <button class="export-tab active" data-mode="complete" onclick="window.switchExportMode('complete', this)">
+                    <i class="fas fa-database"></i>Complete
+                </button>
+                <button class="export-tab" data-mode="academic" onclick="window.switchExportMode('academic', this)">
+                    <i class="fas fa-graduation-cap"></i>Academic
+                </button>
+                <button class="export-tab" data-mode="network" onclick="window.switchExportMode('network', this)">
+                    <i class="fas fa-share-nodes"></i>Networking
+                </button>
+            </div>
+            
+            <!-- Selection Status -->
+            <div class="export-selection-info">
+                <span id="export-selection-status">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="export-item-count">All articles</span> will be exported
+                </span>
+                <button class="btn btn-ghost btn-xs" onclick="window.VITAI_OS.openWindow('articles')" title="Manage selection">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+            
+            <!-- Unified Export Panel (filters by data-modes) -->
+            <div class="export-mode-panel" id="export-unified-panel">
+                <!-- Format selector (label changes per mode) -->
+                <div class="form-group">
+                    <label class="form-label" id="export-format-label"><i class="fas fa-file-export me-1"></i>Format</label>
+                    <div class="export-format-grid">
+                        <!-- Complete formats -->
+                        <button class="format-btn active" data-format="json" data-modes="complete" onclick="window.selectExportFormat('json', this)">
+                            <i class="fas fa-code"></i>JSON
+                        </button>
+                        <button class="format-btn" data-format="csv" data-modes="complete" onclick="window.selectExportFormat('csv', this)">
+                            <i class="fas fa-file-csv"></i>CSV
+                        </button>
+                        <button class="format-btn" data-format="pdf" data-modes="complete" onclick="window.selectExportFormat('pdf', this)">
+                            <i class="fas fa-file-pdf"></i>PDF
+                        </button>
+                        <!-- Academic formats -->
+                        <button class="format-btn d-none" data-format="bibtex" data-modes="academic" onclick="window.selectExportFormat('bibtex', this)">
+                            <i class="fas fa-book"></i>BibTeX
+                        </button>
+                        <button class="format-btn d-none" data-format="ris" data-modes="academic" onclick="window.selectExportFormat('ris', this)">
+                            <i class="fas fa-file-lines"></i>RIS
+                        </button>
+                        <button class="format-btn d-none" data-format="apa" data-modes="academic" onclick="window.selectExportFormat('apa', this)">
+                            <i class="fas fa-a"></i>APA
+                        </button>
+                        <button class="format-btn d-none" data-format="mla" data-modes="academic" onclick="window.selectExportFormat('mla', this)">
+                            <i class="fas fa-m"></i>MLA
+                        </button>
+                        <!-- Network formats -->
+                        <button class="format-btn d-none" data-format="twitter" data-modes="network" onclick="window.generateShareContent('twitter')">
+                            <i class="fab fa-x-twitter"></i>X/Twitter
+                        </button>
+                        <button class="format-btn d-none" data-format="linkedin" data-modes="network" onclick="window.generateShareContent('linkedin')">
+                            <i class="fab fa-linkedin"></i>LinkedIn
+                        </button>
+                        <button class="format-btn d-none" data-format="email" data-modes="network" onclick="window.generateShareContent('email')">
+                            <i class="fas fa-envelope"></i>Email
+                        </button>
+                        <button class="format-btn d-none" data-format="summary" data-modes="network" onclick="window.generateShareContent('summary')">
+                            <i class="fas fa-clipboard"></i>Summary
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mode-scoped options -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-sliders me-1"></i>Options</label>
+                    <div class="export-options-list">
+                        <!-- Complete options -->
+                        <label class="export-option" data-modes="complete">
+                            <input type="checkbox" id="export-include-abstracts" checked>
+                            <span class="option-text">Include Abstracts</span>
+                        </label>
+                        <label class="export-option" data-modes="complete">
+                            <input type="checkbox" id="export-include-summaries" checked>
+                            <span class="option-text">Include AI Summaries</span>
+                        </label>
+                        <label class="export-option" data-modes="complete">
+                            <input type="checkbox" id="export-include-metrics">
+                            <span class="option-text">Include Citation Metrics</span>
+                        </label>
+                        <label class="export-option" data-modes="complete">
+                            <input type="checkbox" id="export-include-fulltext">
+                            <span class="option-text">Include Full Text (if available)</span>
+                        </label>
+                        <!-- Academic options -->
+                        <label class="export-option d-none" data-modes="academic">
+                            <input type="checkbox" id="export-include-doi" checked>
+                            <span class="option-text">Include DOI Links</span>
+                        </label>
+                        <label class="export-option d-none" data-modes="academic">
+                            <input type="checkbox" id="export-include-pmid" checked>
+                            <span class="option-text">Include PubMed IDs</span>
+                        </label>
+                        <label class="export-option d-none" data-modes="academic">
+                            <input type="checkbox" id="export-alphabetize">
+                            <span class="option-text">Alphabetize by Author</span>
+                        </label>
+                        <!-- Network options -->
+                        <label class="export-option d-none" data-modes="network">
+                            <input type="checkbox" id="export-include-hashtags" checked>
+                            <span class="option-text">Include Hashtags</span>
+                        </label>
+                        <label class="export-option d-none" data-modes="network">
+                            <input type="checkbox" id="export-shorten-titles">
+                            <span class="option-text">Shorten Titles (for character limits)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="export-divider">
+            
+            <!-- Session Info Section -->
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-info-circle me-1"></i>Session Info</label>
+                <div class="export-options-list">
+                    <label class="export-option">
+                        <input type="checkbox" id="export-include-query" checked>
+                        <span class="option-text">Include Search Query</span>
+                    </label>
+                    <label class="export-option">
+                        <input type="checkbox" id="export-include-timestamp" checked>
+                        <span class="option-text">Include Export Timestamp</span>
+                    </label>
+                </div>
+                <div class="mt-2">
+                    <label class="form-label text-muted" style="font-size: 0.75rem;">Notes (optional)</label>
+                    <textarea id="export-notes" class="form-input" rows="2" placeholder="Add notes to include with export..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Export Action -->
+            <div class="export-action">
+                <button class="btn btn-primary btn-block" id="export-btn" onclick="window.executeExport()">
+                    <i class="fas fa-download"></i>
+                    <span>Export</span>
+                </button>
+            </div>
+            
+            <!-- Legal Notice -->
+            <div class="export-legal">
+                <i class="fas fa-shield-halved"></i>
+                <span>Exports include VITAI session data. No personal information is collected.</span>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Terminal Window Content -->
+    <template id="terminal-window-content">
+        <div class="terminal-body" id="terminal-body">
+            <div id="terminal-output">
+                <div class="terminal-line terminal-output">VITAI Terminal v3.0</div>
+                <div class="terminal-line terminal-output">Type 'help' for available commands.</div>
+                <div class="terminal-line terminal-output">─────────────────────────────────</div>
+            </div>
+            <div class="terminal-input-line">
+                <span class="terminal-prompt">vitai &gt; </span>
+                <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </template>
+    
+    <!-- About Window Content -->
+    <template id="about-window-content">
+        <div class="about-panel about-panel-tabbed p-2">
+            <!-- Compact Header -->
+            <div class="about-header-compact d-flex align-center gap-2 mb-2">
+                <svg viewBox="0 0 1024 1024" style="width: 32px; height: 32px; flex-shrink: 0;">
+                    <path fill="var(--accent-primary)" d="M512.859,209.16c16.77.57,26.93,10.39,34.82,23.3,11.47,18.76,22.72,37.65,34.05,56.5,33.91,56.39,67.83,112.78,101.73,169.17,9.18,15.28,18.3,30.59,27.42,45.9.82,1.37,2.14,2.63,1.63,4.54-1.45,1.2-3.18.76-4.78.76-25.33.04-50.66-.03-75.98.1-3.59.02-5.75-1.13-7.61-4.25-34.96-58.86-70.02-117.66-105.07-176.46-2.95-4.94-5.99-9.83-9.48-15.55-6.14,10.3-11.77,19.69-17.37,29.11-39.41,66.29-78.82,132.58-118.23,198.88-13.87,23.34-27.77,46.66-41.58,70.03-1.56,2.64-3.21,4.27-6.6,4.26-25.16-.11-50.32-.05-75.48-.06-.79,0-1.58-.2-2.24-.29-.82-1.76.22-2.8.88-3.9,48.76-81.09,97.52-162.18,146.29-243.27,27.56-45.82,55.1-91.65,82.74-137.43,7.79-12.91,18.74-21.03,34.86-21.33Z"/>
+                    <path fill="var(--accent-primary)" d="M783.46,624.6c27.22,45.37,54.25,90.42,81.24,135.38-2.23,1.97-4.14,1.37-5.89,1.37-25.82.05-51.65,0-77.47.14-3.21.02-5.13-.85-6.81-3.7-22.73-38.42-45.57-76.76-68.39-115.12-4.09-6.87-8.41-13.61-12.16-20.65-2.31-4.33-5.1-6.07-10.18-6.05-54.15.2-108.3.14-162.44.15-1.5,0-3,-.03-4.5-.04-2.51-.02-3.46-1.24-3.44-3.77.12-18.49.2-36.98.12-55.48-.01-3.56,1.49-4.74,4.76-4.67,8.82.18,17.65.41,26.47.41,58.98.04,117.96.03,176.94,0,4.16,0,8.34-.12,12.48-.5,4.2-.39,6.66,1.32,8.8,4.93,13.32,22.5,26.85,44.88,40.49,67.62Z"/>
+                    <path fill="var(--accent-primary)" d="M299.96,665.86c-18.26,30.64-36.36,60.95-54.32,91.34-1.83,3.09-3.85,4.33-7.52,4.3-23.82-.17-47.64-.07-71.45-.11-2.09,0-4.31.52-6.22-.78-.63-1.78.51-2.95,1.25-4.19,18.85-31.41,37.75-62.78,56.49-94.24,1.88-3.16,4.3-3.6,7.47-3.59,21.65.06,43.31-.04,64.96.07,4.04.02,8.21-1.64,12.21.44.23,2.79-1.81,4.38-2.87,6.78Z"/>
+                </svg>
+                <div class="flex-1" style="min-width: 0;">
+                    <h5 class="m-0" style="color: var(--accent-primary); font-size: 0.95rem;">Codex VITAI <span class="text-muted" style="font-weight: normal; font-size: 0.7rem;">| ATRIOM UI</span></h5>
+                    <div class="d-flex gap-1 flex-wrap mt-1">
+                        <span class="about-badge"><i class="fas fa-shield-alt"></i> Privacy-First</span>
+                        <span class="about-badge"><i class="fas fa-microchip"></i> Device-First</span>
+                        <span class="about-badge"><i class="fas fa-brain"></i> AI-Powered</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Critical Disclaimer (Always Visible, Compact) -->
+            <div class="about-disclaimer-strip">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span><strong>Research tool only.</strong> Not a medical device. v3.0 pre-release - verify AI outputs against sources.</span>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="about-tabs" role="tablist">
+                <button class="about-tab active" data-about-tab="overview" onclick="window.switchAboutTab('overview', this)" role="tab" aria-selected="true"><i class="fas fa-lightbulb"></i> Overview</button>
+                <button class="about-tab" data-about-tab="usage" onclick="window.switchAboutTab('usage', this)" role="tab" aria-selected="false"><i class="fas fa-question-circle"></i> Usage</button>
+                <button class="about-tab" data-about-tab="safety" onclick="window.switchAboutTab('safety', this)" role="tab" aria-selected="false"><i class="fas fa-heartbeat"></i> Safety</button>
+                <button class="about-tab" data-about-tab="privacy" onclick="window.switchAboutTab('privacy', this)" role="tab" aria-selected="false"><i class="fas fa-shield-halved"></i> Privacy</button>
+                <button class="about-tab" data-about-tab="tech" onclick="window.switchAboutTab('tech', this)" role="tab" aria-selected="false"><i class="fas fa-microchip"></i> Tech</button>
+                <button class="about-tab" data-about-tab="team" onclick="window.switchAboutTab('team', this)" role="tab" aria-selected="false"><i class="fas fa-users"></i> Team</button>
+                <button class="about-tab" data-about-tab="connect" onclick="window.switchAboutTab('connect', this)" role="tab" aria-selected="false"><i class="fas fa-share-alt"></i> Connect</button>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="about-tab-content-wrapper">
+            
+                <!-- Overview Tab -->
+                <div class="about-tab-pane active" data-about-pane="overview" role="tabpanel">
+                    <p><strong>Codex VITAI</strong> is a privacy-first human-machine interface on <strong>ATRIOM UI</strong> - a desktop-like environment for medical literature research.</p>
+                    <p><strong>Adimensional Intelligence:</strong> Intelligence that adapts, evolves, and harmonizes machine capabilities with human ingenuity.</p>
+                    <h6 class="about-subhead"><i class="fas fa-rocket"></i> Key Features</h6>
+                    <ul class="about-list">
+                        <li><strong>ATRIOM UI:</strong> Desktop-like windows, dock, multi-tasking</li>
+                        <li><strong>Multi-Model AI:</strong> 10+ local models (BART, SmolLM2, Qwen2.5, Llama 3.2)</li>
+                        <li><strong>Multi-Source Data:</strong> ArXiv, EuropePMC, OpenAlex, PubMed</li>
+                        <li><strong>Citation Metrics:</strong> Dimensions, Altmetric, PlumX, Scite</li>
+                        <li><strong>Export:</strong> JSON, CSV, PDF with AI summaries</li>
+                        <li><strong>PWA:</strong> Offline-capable; system fonts for privacy</li>
+                    </ul>
+                    <p class="text-muted small mt-2"><a href="https://doi.org/10.1093/ehjimp/qyaf038" target="_blank" rel="noopener"><i class="fas fa-book"></i> Publication: EHJIMP 2025</a></p>
+                </div>
+
+                <!-- Usage Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="usage" role="tabpanel">
+                    <h6 class="about-subhead"><i class="fas fa-play"></i> Getting Started</h6>
+                    <ul class="about-list">
+                        <li>Complete privacy consent (select regulatory framework)</li>
+                        <li>Choose display options (Abstract, Full Text, AI Summary)</li>
+                        <li>Set article count, click "Search Publications"</li>
+                    </ul>
+                    <h6 class="about-subhead"><i class="fas fa-compass"></i> Exploring Articles</h6>
+                    <ul class="about-list">
+                        <li>AI Summary shows trust-level indicators</li>
+                        <li>AI Chat for article Q&amp;A</li>
+                        <li>Filters: keywords, dates, open-access</li>
+                        <li>Export to JSON, CSV, or PDF</li>
+                    </ul>
+                </div>
+
+                <!-- Safety Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="safety" role="tabpanel">
+                    <ul class="about-list">
+                        <li><strong>Trust Levels:</strong> Highest → Low indicators for AI content</li>
+                        <li><strong>Hallucination Detection:</strong> Flags invented studies and statistics</li>
+                        <li><strong>Medical Claim Warnings:</strong> Detects absolute claims, medication advice</li>
+                        <li><strong>Emergency Safety:</strong> Alerts on dangerous symptom dismissal</li>
+                        <li><strong>PII Protection:</strong> Auto-detects emails, SSNs, phone numbers</li>
+                        <li><strong>Hardware-Adaptive:</strong> Model selection based on GPU/RAM/CPU</li>
+                    </ul>
+                </div>
+
+                <!-- Privacy Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="privacy" role="tabpanel">
+                    <ul class="about-list">
+                        <li><strong>Zero Collection:</strong> No tracking, analytics, or telemetry</li>
+                        <li><strong>Local Processing:</strong> All AI runs client-side in browser</li>
+                        <li><strong>No External Fonts:</strong> System fonts only</li>
+                        <li><strong>RegulationEngine:</strong> GDPR, HIPAA, CCPA, Baseline modes</li>
+                        <li><strong>Audit Logging:</strong> IndexedDB persistence</li>
+                        <li><strong>Session Security:</strong> HTTPS validation, integrity checks</li>
+                    </ul>
+                    <button class="btn btn-ghost btn-sm mt-2" onclick="window.VITAI_OS?.openWindow('privacy')"><i class="fas fa-shield-halved"></i> Open Privacy Dashboard</button>
+                </div>
+
+                <!-- Tech Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="tech" role="tabpanel">
+                    <h6 class="about-subhead"><i class="fas fa-microchip"></i> Architecture</h6>
+                    <ul class="about-list">
+                        <li><strong>Interface:</strong> ATRIOM UI - Pure HTML/JS, no build step</li>
+                        <li><strong>AI:</strong> Transformers.js v3 (WebGPU/WASM)</li>
+                        <li><strong>Storage:</strong> IndexedDB + localStorage</li>
+                        <li><strong>APIs:</strong> ArXiv, EuropePMC, OpenAlex, PubMed</li>
+                        <li><strong>PWA:</strong> Service Worker offline caching</li>
+                    </ul>
+                    <h6 class="about-subhead"><i class="fas fa-cube"></i> DEITY Framework</h6>
+                    <ul class="about-list">
+                        <li><strong>D</strong>ata · <strong>E</strong>thics · <strong>I</strong>nformatics · <strong>T</strong>echnology · <strong>Y</strong>ou</li>
+                        <li>50+ modules across 5 pillars</li>
+                    </ul>
+                    <h6 class="about-subhead"><i class="fas fa-brain"></i> AI Models</h6>
+                    <ul class="about-list">
+                        <li>BART (summarization), SmolLM2, Qwen2.5, Gemma 3, Llama 3.2</li>
+                    </ul>
+                    <p class="text-muted small mt-2">Requirements: Chrome 88+, 4GB+ RAM, WebGPU optional</p>
+                </div>
+
+                <!-- Team Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="team" role="tabpanel">
+                    <h6 class="about-subhead">Academic Consultants</h6>
+                    <ul class="about-list small">
+                        <li>Steffen E. Petersen - Queen Mary University of London</li>
+                        <li>Ahmad Khalifa - University of Malta</li>
+                        <li>Alessia Gimelli - Editor in Chief, EHJIMP</li>
+                        <li>Julia Grapsa - Deputy Editor, EHJCVI, Harvard</li>
+                    </ul>
+                    <h6 class="about-subhead">Technical Consultants</h6>
+                    <ul class="about-list small">
+                        <li>Ali A. Elzieny - Boston University</li>
+                        <li>Mohamed AbuelHagag - Fablab Egypt</li>
+                        <li>Hoda Khalifa - University of the Arts London</li>
+                    </ul>
+                    <h6 class="about-subhead">The Adimension</h6>
+                    <ul class="about-list small">
+                        <li>Steffen E. Petersen - Lead Academic Advisor</li>
+                        <li>Lutz Timmen - Lead Business Strategy</li>
+                        <li>Shehab Anwer - Founder &amp; CEO, DEITY Author</li>
+                    </ul>
+                    <h6 class="about-subhead"><i class="fas fa-handshake"></i> Partners</h6>
+                    <p class="small">Europe PMC · Dimensions · Altmetric · PlumX · Scite · EHJIMP · Hugging Face · Xenova · Bootstrap</p>
+                </div>
+
+                <!-- Connect Tab -->
+                <div class="about-tab-pane d-none" data-about-pane="connect" role="tabpanel">
+                    <h6 class="about-subhead"><i class="fas fa-envelope"></i> Contact</h6>
+                    <div class="about-link-grid">
+                        <a href="mailto:atrium@theadimension.com?subject=General%20Inquiry%20-%20Codex%20VITAI"><i class="fas fa-envelope"></i> Inquiries</a>
+                        <a href="mailto:atrium@theadimension.com?subject=Feedback%20-%20Codex%20VITAI"><i class="fas fa-lightbulb"></i> Feedback</a>
+                        <a href="mailto:atrium@theadimension.com?subject=Support%20-%20Codex%20VITAI"><i class="fas fa-tools"></i> Support</a>
+                        <a href="mailto:atrium@theadimension.com?subject=Bug%20-%20Codex%20VITAI"><i class="fas fa-bug"></i> Report Issue</a>
+                        <a href="mailto:atrium@theadimension.com?subject=Collaboration%20-%20Codex%20VITAI"><i class="fas fa-handshake"></i> Collaborate</a>
+                    </div>
+                    <h6 class="about-subhead mt-3"><i class="fas fa-share-alt"></i> Share</h6>
+                    <div class="about-share-row">
+                        <a href="https://twitter.com/intent/tweet?text=Discover%20Codex%20VITAI%20-%20AI-powered%20cardiovascular%20imaging%20literature%20platform&url=https%3A//vitai.theadimension.com/&hashtags=CVImaging,PrivacyFirst,AI" target="_blank" rel="noopener" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//vitai.theadimension.com/" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//vitai.theadimension.com/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.reddit.com/submit?url=https%3A//vitai.theadimension.com/&title=Codex%20VITAI" target="_blank" rel="noopener" title="Reddit"><i class="fab fa-reddit-alien"></i></a>
+                    </div>
+                    <h6 class="about-subhead mt-3"><i class="fas fa-code"></i> Developer Hub</h6>
+                    <ul class="about-list small">
+                        <li>Stack: HTML5, CSS3, ES6+, PWA</li>
+                        <li>AI: Transformers.js v3</li>
+                        <li>Framework: Bootstrap 5.3.0</li>
+                    </ul>
+                    <div class="about-link-grid">
+                        <a href="https://github.com/The-Adimension/Codex-Editoris" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://doi.org/10.1093/ehjimp/qyaf038" target="_blank" rel="noopener"><i class="fas fa-book"></i> Publication</a>
+                        <a href="https://www.theadimension.ch" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Footer -->
+            <div class="about-footer-compact">
+                <span>© 2025 The Adimension</span>
+                <span class="about-version">v3.0 Pre-release · ATRIOM · DEITY</span>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Privacy Dashboard Window Content -->
+    <template id="privacy-window-content">
+        <div class="privacy-panel" id="privacy-dashboard-container">
+            <!-- Content dynamically populated by initPrivacyWindow() from Ethics/Transparency.js -->
+            <div class="privacy-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Loading privacy dashboard...</span>
+            </div>
+        </div>
+    </template>
+    
+    <!-- VITAI OS Core - Window Management Bridge -->
+    <!-- WindowManager is loaded as ES module, this provides sync compatibility layer -->
+    <script type="module">
+        /**
+         * VITAI OS - Window Management System Bridge
+         * Imports WindowManager module and exposes as window.VITAI_OS for compatibility
+         */
+        import windowManager from './scripts/Technology/WindowManager.js';
+        
+        // Initialize WindowManager
+        await windowManager.initialize();
+        
+        // Expose as global for inline scripts compatibility
+        window.VITAI_OS = {
+            openWindow: (id) => windowManager.openWindow(id),
+            closeWindow: (id) => windowManager.closeWindow(id),
+            toggleWindow: (id) => windowManager.toggleWindow(id),
+            getWindow: (id) => windowManager.getWindow(id),
+            preCreateAllWindows: () => windowManager.preCreateAllWindows(),
+            // C5 FIX — expose focusMode so card click handler can declutter
+            // peer windows when opening Article Detail.
+            focusMode: (id, opts) => windowManager.focusMode(id, opts),
+            
+            // Consent Management Functions
+            updateConsentRegulation: function() {
+                const select = document.getElementById('privacy-regulation-select');
+                if (!select) {
+                    console.error('[CONSENT] Regulation select not found');
+                    return;
+                }
+                const newRegulation = select.value;
+                const consent = JSON.parse(localStorage.getItem('vitai-boot-consent') || '{}');
+                
+                if (consent.accepted) {
+                    consent.regulation = newRegulation;
+                    consent.timestamp = new Date().toISOString(); // Update timestamp
+                    localStorage.setItem('vitai-boot-consent', JSON.stringify(consent));
+                    
+                    // Update RegulationEngine if available
+                    if (window.regulationEngine?.setActiveRegulation) {
+                        window.regulationEngine.setActiveRegulation(newRegulation);
+                    }
+                    
+                    // Update status bar
+                    if (window.updateConsentStatus) {
+                        window.updateConsentStatus(consent);
+                    }
+                    
+                    // Audit log
+                    if (window.auditLogger?.log) {
+                        window.auditLogger.log('CONSENT_REGULATION_CHANGED', { 
+                            newRegulation, 
+                            previousRegulation: consent.regulation 
+                        }, 'USER');
+                    }
+                    
+                    // Show toast notification
+                    if (window.toastNotification?.show) {
+                        window.toastNotification.show(`Privacy framework updated to ${newRegulation.toUpperCase()}`, 'success');
+                    }
+                    
+                    // Refresh privacy window content
+                    const privacyWindow = document.getElementById('window-privacy');
+                    if (privacyWindow) {
+                        windowManager._initPrivacyWindow(privacyWindow);
+                    }
+                    
+                    console.log('[CONSENT] Regulation updated to:', newRegulation);
+                }
+            },
+            
+            revokeConsent: function() {
+                if (confirm('Are you sure you want to revoke your consent?\\n\\nThis will:\\n• Clear all stored data\\n• Reset the application\\n• Require you to provide consent again\\n\\nThis action cannot be undone.')) {
+                    // Audit log BEFORE clearing
+                    if (window.auditLogger?.log) {
+                        window.auditLogger.log('CONSENT_REVOKED', { 
+                            timestamp: new Date().toISOString(),
+                            reason: 'user_requested'
+                        }, 'USER');
+                    }
+                    
+                    // Clear consent
+                    localStorage.removeItem('vitai-boot-consent');
+                    
+                    // Clear all VITAI data
+                    const keysToRemove = [];
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const key = localStorage.key(i);
+                        if (key && key.startsWith('vitai')) {
+                            keysToRemove.push(key);
+                        }
+                    }
+                    keysToRemove.forEach(key => localStorage.removeItem(key));
+                    
+                    // Show notification
+                    if (window.toastNotification?.show) {
+                        window.toastNotification.show('Consent revoked. Reloading...', 'info');
+                    }
+                    
+                    // Reload page after short delay
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                }
+            }
+        };
+        
+        // Pre-create all windows
+        windowManager.preCreateAllWindows();
+        
+        // Dispatch ready event for boot sequence
+        window.dispatchEvent(new CustomEvent('vitai:windowManagerReady'));
+        console.log('[VITAI_OS] WindowManager module initialized');
+    </script>
+    
+    <!-- VITAI OS Fallback (for when module hasn't loaded yet) -->
+    <script>
+        // Provide stub until module loads
+        if (!window.VITAI_OS) {
+            window.VITAI_OS = {
+                _pending: [],
+                openWindow: function(id) { this._pending.push(['openWindow', id]); },
+                closeWindow: function(id) { this._pending.push(['closeWindow', id]); },
+                toggleWindow: function(id) { this._pending.push(['toggleWindow', id]); },
+                getWindow: function() { return null; },
+                preCreateAllWindows: function() { this._pending.push(['preCreateAllWindows']); },
+                updateConsentRegulation: function() { console.warn('VITAI_OS not yet loaded'); },
+                revokeConsent: function() { console.warn('VITAI_OS not yet loaded'); }
+            };
+        }
+    </script>
+    
+    <!-- Boot Sequence and Consent Handling -->
+    <script>
+        // === Consent Handling (integrated into boot screen) ===
+        const CONSENT_STORAGE_KEY = 'vitai-boot-consent';
+        const CONSENT_VERSION = '3.1'; // Version 3.1 requires explicit radio button selection
+        
+        window.updateConsentButton = function() {
+            const checkbox = document.getElementById('consent-agree');
+            const button = document.getElementById('consent-continue');
+            const regulationGroup = document.querySelectorAll('input[name="consent-regulation"]');
+            const regulationError = document.getElementById('regulation-error');
+            const checkboxError = document.getElementById('checkbox-error');
+            
+            // Check if a regulation is selected
+            let regulationSelected = false;
+            let selectedRegulation = null;
+            regulationGroup.forEach(radio => {
+                if (radio.checked) {
+                    regulationSelected = true;
+                    selectedRegulation = radio.value;
+                }
+            });
+            
+            // Check if checkbox is checked
+            const checkboxChecked = checkbox && checkbox.checked;
+            
+            // BOTH must be true to enable button
+            const canProceed = regulationSelected && checkboxChecked;
+            
+            if (button) {
+                if (canProceed) {
+                    button.removeAttribute('disabled');
+                    button.style.opacity = '1';
+                    button.style.cursor = 'pointer';
+                } else {
+                    button.setAttribute('disabled', 'disabled');
+                    button.style.opacity = '0.5';
+                    button.style.cursor = 'not-allowed';
+                }
+            }
+            
+            // Update visual feedback for errors (show after first interaction)
+            if (regulationError) {
+                regulationError.style.display = regulationSelected ? 'none' : 'block';
+            }
+            if (checkboxError) {
+                checkboxError.style.display = checkboxChecked ? 'none' : 'block';
+            }
+            
+            console.log('[CONSENT] Validation state:', { regulationSelected, selectedRegulation, checkboxChecked, canProceed });
+        };
+        
+        window.acceptConsent = function() {
+            // CRITICAL: Triple-layer validation for consent
+            const checkbox = document.getElementById('consent-agree');
+            const button = document.getElementById('consent-continue');
+            const regulationGroup = document.querySelectorAll('input[name="consent-regulation"]');
+            const regulationError = document.getElementById('regulation-error');
+            const checkboxError = document.getElementById('checkbox-error');
+            
+            // SECURITY CHECK 1: Ensure a regulation is selected
+            let regulationSelected = false;
+            let selectedRegulation = null;
+            regulationGroup.forEach(radio => {
+                if (radio.checked) {
+                    regulationSelected = true;
+                    selectedRegulation = radio.value;
+                }
+            });
+            
+            if (!regulationSelected) {
+                console.warn('[CONSENT] Attempted to accept without selecting regulation');
+                if (window.auditLogger?.log) {
+                    window.auditLogger.log('CONSENT_BYPASS_ATTEMPT', { method: 'no_regulation' }, 'SYSTEM');
+                }
+                if (regulationError) regulationError.style.display = 'block';
+                if (button) button.setAttribute('disabled', 'disabled');
+                return; // Block - no regulation selected
+            }
+            
+            // SECURITY CHECK 2: Ensure checkbox is actually checked
+            if (!checkbox || !checkbox.checked) {
+                console.warn('[CONSENT] Attempted to accept without checking agreement box');
+                if (window.auditLogger?.log) {
+                    window.auditLogger.log('CONSENT_BYPASS_ATTEMPT', { method: 'unchecked_accept' }, 'SYSTEM');
+                }
+                if (checkboxError) checkboxError.style.display = 'block';
+                if (button) button.setAttribute('disabled', 'disabled');
+                return; // Block - checkbox not checked
+            }
+            
+            // SECURITY CHECK 3: Ensure button is not disabled (belt-and-suspenders)
+            if (button && button.hasAttribute('disabled')) {
+                console.warn('[CONSENT] Attempted to accept while button is disabled');
+                return;
+            }
+            
+            const bootConsent = document.getElementById('boot-consent');
+            const bootSequence = document.getElementById('boot-sequence');
+            
+            if (bootConsent && bootSequence) {
+                // selectedRegulation already captured from radio buttons above
+                
+                // Store structured consent record (localStorage for persistence)
+                const consentRecord = {
+                    accepted: true,
+                    timestamp: new Date().toISOString(),
+                    version: CONSENT_VERSION,
+                    sessionId: crypto.randomUUID(),
+                    regulation: selectedRegulation,
+                    explicitRegulationChoice: true // Flag that user explicitly chose regulation
+                };
+                localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consentRecord));
+                
+                // Log to audit system if available
+                if (window.auditLogger?.log) {
+                    window.auditLogger.log('CONSENT_GRANTED', { 
+                        version: '3.0', 
+                        regulation: selectedRegulation,
+                        explicitConsent: true 
+                    }, 'USER');
+                }
+                
+                // Update status bar
+                window.updateConsentStatus(consentRecord);
+                
+                // Transition: hide consent, show boot sequence
+                bootConsent.style.display = 'none';
+                bootSequence.classList.remove('d-none');
+                
+                // Continue boot sequence
+                startBootSequence();
+            }
+        };
+        
+        window.updateConsentStatus = function(record) {
+            const statusText = document.getElementById('consent-status-text');
+            const statusItem = document.getElementById('consent-status');
+            const statusIcon = document.getElementById('consent-status-icon');
+            
+            // Get regulation from record or default to baseline
+            const regulation = record?.regulation || 'baseline';
+            const regLabels = { baseline: 'Baseline', gdpr: 'GDPR', ukgdpr: 'UK GDPR', hipaa: 'HIPAA', ccpa: 'CCPA' };
+            const regIcons = { baseline: 'fa-shield-alt', gdpr: 'fa-flag', ukgdpr: 'fa-crown', hipaa: 'fa-hospital', ccpa: 'fa-landmark' };
+            const regLabel = regLabels[regulation] || 'Baseline';
+            const regIcon = regIcons[regulation] || 'fa-shield-alt';
+            
+            if (statusText) {
+                statusText.textContent = regLabel;
+            }
+            if (statusIcon) {
+                statusIcon.className = `fas ${regIcon}`;
+            }
+            if (statusItem) {
+                const consentTime = record?.timestamp ? new Date(record.timestamp).toLocaleString() : 'N/A';
+                statusItem.title = `Privacy Framework: ${regLabel}\nConsent: ${record?.accepted ? consentTime : 'Pending'}\nClick to manage settings`;
+            }
+        };
+        
+        window.showConsentInfo = function() {
+            // Open Privacy Dashboard as a proper OS window
+            if (window.VITAI_OS?.toggleWindow) {
+                window.VITAI_OS.toggleWindow('privacy');
+                if (window.auditLogger?.log) {
+                    window.auditLogger.log('CONSENT_REVIEWED', {}, 'USER');
+                }
+                return;
+            }
+            
+            // Fallback: show basic consent info (should not occur in normal operation)
+            const record = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+            const msg = record.accepted 
+                ? `✓ Privacy consent granted\n\nTimestamp: ${new Date(record.timestamp).toLocaleString()}\nVersion: ${record.version}\n\nVITAI runs entirely in your browser.\nNo data is collected or transmitted.`
+                : 'No consent record found.';
+            alert(msg);
+        };
+        
+        function startBootSequence() {
+            // SECURITY: Verify consent before proceeding
+            const consentRecord = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+            const isValidConsent = (
+                consentRecord.accepted === true &&
+                consentRecord.version === CONSENT_VERSION &&
+                consentRecord.regulation &&
+                consentRecord.explicitRegulationChoice === true
+            );
+            
+            if (!isValidConsent) {
+                console.error('[BOOT] startBootSequence called without valid consent! Blocking.');
+                if (window.auditLogger?.log) {
+                    window.auditLogger.log('BOOT_BYPASS_ATTEMPT', { hasRecord: !!consentRecord.accepted }, 'SYSTEM');
+                }
+                return; // Block boot without valid consent
+            }
+            
+            const bootScreen = document.getElementById('boot-screen');
+            const progressBar = document.getElementById('progress-bar');
+            
+            if (!bootScreen || !progressBar) return;
+            
+            console.log('[BOOT] Starting boot sequence with valid consent');
+            
+            // Start progress animation
+            setTimeout(() => { progressBar.style.width = '100%'; }, 2800);
+            
+            // Hide boot screen and open default window (search only)
+            setTimeout(() => {
+                bootScreen.classList.add('hidden');
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                    VITAI_OS.openWindow('search');
+                    
+                    // Wire NetworkMonitor for reactive status updates
+                    if (window.networkMonitor?.subscribe) {
+                        window.networkMonitor.subscribe((status) => {
+                            const icon = document.getElementById('network-status-icon');
+                            const text = document.getElementById('network-status-text');
+                            if (icon && text) {
+                                text.textContent = status.online ? 'Online' : 'Offline';
+                                icon.className = status.online ? 'fas fa-wifi' : 'fas fa-wifi-slash';
+                                icon.style.color = status.online ? '' : 'var(--accent-error)';
+                            }
+                        });
+                    }
+                    
+                    // Wire HardwareMonitor for device tier display in status bar
+                    if (window.hardwareMonitor?.capabilities) {
+                        const caps = window.hardwareMonitor.capabilities;
+                        const badge = document.getElementById('device-tier-badge');
+                        const icon = document.getElementById('device-status-icon');
+                        if (badge && caps.detected) {
+                            const tierMap = {
+                                1: { text: 'Low', icon: 'fa-battery-quarter', color: 'var(--accent-error)' },
+                                2: { text: 'Mid', icon: 'fa-battery-half', color: 'var(--accent-warning)' },
+                                3: { text: 'High', icon: 'fa-battery-full', color: 'var(--accent-success)' }
+                            };
+                            const tier = tierMap[caps.tier] || tierMap[2];
+                            badge.textContent = `${tier.text} · ${caps.cpu?.cores || '?'}C · ${caps.memory?.deviceMemory || '?'}GB`;
+                            if (icon) icon.className = `fas ${tier.icon}`;
+                            if (icon) icon.style.color = tier.color;
+                        } else {
+                            badge.textContent = 'Unknown';
+                        }
+                    }
+                    
+                    // Sync consent regulation choice with RegulationEngine
+                    const consentRecord = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+                    if (consentRecord.regulation && window.regulationEngine?.setActiveRegulation) {
+                        // Only set if different from current to avoid unnecessary re-merge
+                        const current = window.regulationEngine.getActiveRegulation?.() || 'baseline';
+                        if (consentRecord.regulation !== current) {
+                            window.regulationEngine.setActiveRegulation(consentRecord.regulation);
+                        }
+                    }
+                    
+                    // Listen for regulation changes and update status bar
+                    window.addEventListener('regulationChanged', (e) => {
+                        const newReg = e.detail?.newId || 'baseline';
+                        // Update consent record with new regulation
+                        const record = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+                        record.regulation = newReg;
+                        localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
+                        // Update status bar
+                        window.updateConsentStatus(record);
+                    });
+                }, 800);
+            }, 4500);
+        }
+        
+        // Check for existing consent on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const bootConsent = document.getElementById('boot-consent');
+            const bootSequence = document.getElementById('boot-sequence');
+            const consentCheckbox = document.getElementById('consent-agree');
+            const consentButton = document.getElementById('consent-continue');
+            const regulationRadios = document.querySelectorAll('input[name="consent-regulation"]');
+            const regulationError = document.getElementById('regulation-error');
+            const checkboxError = document.getElementById('checkbox-error');
+            const consentRecord = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || '{}');
+            
+            // SECURITY: Reset ALL form elements on fresh load
+            // 1. Uncheck all radio buttons (no pre-selection!)
+            regulationRadios.forEach(radio => {
+                radio.checked = false;
+            });
+            // 2. Uncheck the agreement checkbox
+            if (consentCheckbox) {
+                consentCheckbox.checked = false;
+            }
+            // 3. Disable the button
+            if (consentButton) {
+                consentButton.setAttribute('disabled', 'disabled');
+                consentButton.style.opacity = '0.5';
+                consentButton.style.cursor = 'not-allowed';
+            }
+            // 4. Hide error messages initially
+            if (regulationError) regulationError.style.display = 'none';
+            if (checkboxError) checkboxError.style.display = 'none';
+            
+            // SECURITY: Validate consent record meets current requirements
+            const isValidConsent = (
+                consentRecord.accepted === true &&
+                consentRecord.version === CONSENT_VERSION && // Must match current version
+                consentRecord.regulation && // Must have explicit regulation choice
+                consentRecord.explicitRegulationChoice === true // Must have been explicitly chosen
+            );
+            
+            if (!isValidConsent && consentRecord.accepted) {
+                // Old consent record detected - clear it and require re-consent
+                console.warn('[CONSENT] Old or invalid consent record detected, requiring re-consent');
+                localStorage.removeItem(CONSENT_STORAGE_KEY);
+            }
+            
+            if (isValidConsent) {
+                // Has valid consent meeting current requirements - skip consent phase
+                console.log('[CONSENT] Valid consent found, proceeding to boot');
+                if (bootConsent) bootConsent.style.display = 'none';
+                if (bootSequence) bootSequence.classList.remove('d-none');
+                window.updateConsentStatus(consentRecord);
+                startBootSequence();
+            }
+            // Otherwise boot-consent remains visible, boot-sequence stays hidden
+            
+            // SECURITY: Prevent boot-screen clicks from propagating to elements behind
+            const bootScreen = document.getElementById('boot-screen');
+            if (bootScreen) {
+                bootScreen.addEventListener('click', (e) => {
+                    // Only allow clicks on interactive elements within consent form
+                    const isInteractive = e.target.closest('button, input, select, a, label');
+                    if (!isInteractive) {
+                        e.stopPropagation();
+                    }
+                });
+            }
+        });
+        
+        // Theme toggle - delegates to ThemeController from main.js
+        // Note: toggleTheme(), updateThemeIcon(), updateMetaThemeColor() consolidated into ThemeController.js
+        function toggleTheme() {
+            if (window.VITAI?.themeController) {
+                window.VITAI.themeController.toggleTheme();
+            } else {
+                // Fallback before main.js loads
+                const html = document.documentElement;
+                const current = html.getAttribute('data-theme') || 'dark';
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('vitai-theme', next);
+                // Icon update will happen when ThemeController initializes
+            }
+        }
+        
+        // Early theme initialization (before main.js loads)
+        (function() {
+            const saved = localStorage.getItem('vitai-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+        
+        // Adjust article count
+        function adjustArticleCount(delta) {
+            const input = document.getElementById('article-count');
+            if (input) {
+                const val = Math.max(1, Math.min(999, (parseInt(input.value) || 10) + delta));
+                input.value = val;
+            }
+        }
+        
+        // === Journal Dropdown Functions ===
+        window.toggleJournalDropdown = function(trigger) {
+            const menu = trigger.nextElementSibling;
+            const isOpen = menu.classList.contains('show');
+            
+            // Close all other dropdowns first
+            document.querySelectorAll('.dropdown-menu-custom.show').forEach(m => m.classList.remove('show'));
+            document.querySelectorAll('.dropdown-trigger.open').forEach(t => t.classList.remove('open'));
+            
+            if (!isOpen) {
+                menu.classList.add('show');
+                trigger.classList.add('open');
+            }
+        };
+        
+        window.toggleAllJournals = function(checked) {
+            document.querySelectorAll('.journal-checkbox').forEach(cb => {
+                cb.checked = checked;
+                const item = cb.closest('.dropdown-item-custom');
+                if (item) item.classList.toggle('checked', checked);
+            });
+            window.updateJournalCount();
+            if (window.VITAI?.searchController?.previewSearch) {
+                window.VITAI.searchController.previewSearch();
+            }
+        };
+        
+        window.updateJournalCount = function() {
+            const count = document.querySelectorAll('.journal-checkbox:checked').length;
+            const badge = document.getElementById('journal-count-badge');
+            if (badge) {
+                badge.textContent = count;
+                badge.style.background = count > 0 ? 'var(--accent-primary)' : 'var(--text-muted)';
+            }
+        };
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown-filter')) {
+                document.querySelectorAll('.dropdown-menu-custom.show').forEach(m => m.classList.remove('show'));
+                document.querySelectorAll('.dropdown-trigger.open').forEach(t => t.classList.remove('open'));
+            }
+        });
+        
+        // Note: Filter chip toggle and journal checkbox handling consolidated into SearchController.js
+        // SearchController._attachQueryBuilderListeners() handles all filter change events
+        
+        // Article selection change listener
+        window.addEventListener('articleSelectionChanged', (e) => {
+            const { selectedCount } = e.detail;
+            const indicator = document.getElementById('selection-count');
+            const countEl = document.getElementById('selected-count');
+            if (indicator && countEl) {
+                if (selectedCount > 0) {
+                    indicator.classList.remove('d-none');
+                    countEl.textContent = selectedCount;
+                } else {
+                    indicator.classList.add('d-none');
+                }
+            }
+            // Update export panel selection info
+            const exportStatus = document.getElementById('export-item-count');
+            if (exportStatus) {
+                const totalArticles = document.querySelectorAll('.article-card:not(.skeleton-card)').length;
+                if (selectedCount > 0) {
+                    exportStatus.textContent = `${selectedCount} selected article${selectedCount > 1 ? 's' : ''}`;
+                } else {
+                    exportStatus.textContent = `All ${totalArticles} articles`;
+                }
+            }
+            // Update export status bar item
+            window.updateStatusBar('export', selectedCount > 0 ? `${selectedCount} selected` : 'Export');
+        });
+        
+        // === Status Bar Update API ===
+        window.updateStatusBar = function(itemId, text, state) {
+            const textEl = document.getElementById(`${itemId}-status-text`);
+            const itemEl = document.getElementById(`${itemId}-status`);
+            if (textEl) textEl.textContent = text;
+            if (itemEl && state) {
+                itemEl.classList.remove('idle', 'loading', 'busy', 'ready');
+                itemEl.classList.add(state);
+            }
+        };
+        
+        // Listen for article count updates
+        window.addEventListener('articlesLoaded', (e) => {
+            const count = e.detail?.count || 0;
+            window.updateStatusBar('articles', `${count} article${count !== 1 ? 's' : ''}`);
+        });
+        
+        // Listen for article selection (detail view)
+        window.addEventListener('articleSelected', (e) => {
+            const title = e.detail?.title || 'No selection';
+            const shortTitle = title.length > 20 ? title.substring(0, 20) + '…' : title;
+            window.updateStatusBar('detail', shortTitle);
+        });
+        
+        // Listen for AI status changes
+        window.addEventListener('aiStatusChanged', (e) => {
+            const { text, state } = e.detail || {};
+            window.updateStatusBar('ai', text || 'AI Ready', state || 'idle');
+        });
+        
+        // Listen for search query changes
+        window.addEventListener('searchQueryChanged', (e) => {
+            const query = e.detail?.query || '';
+            window.updateStatusBar('search', query ? `"${query.substring(0, 15)}${query.length > 15 ? '…' : ''}"` : 'Search');
+        });
+        
+        // === About Window Tabs ===
+        window.switchAboutTab = function(tabId, btn) {
+            const root = btn?.closest('.about-panel') || document;
+            root.querySelectorAll('.about-tab').forEach(t => {
+                const active = t.dataset.aboutTab === tabId;
+                t.classList.toggle('active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            root.querySelectorAll('.about-tab-pane').forEach(p => {
+                p.classList.toggle('d-none', p.dataset.aboutPane !== tabId);
+                p.classList.toggle('active', p.dataset.aboutPane === tabId);
+            });
+        };
+        
+        // === Export System ===
+        window.currentExportMode = 'complete';
+        window.currentExportFormat = 'json';
+        
+        window.switchExportMode = function(mode, btn) {
+            window.currentExportMode = mode;
+            // Update tab buttons
+            document.querySelectorAll('.export-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            // Update format label per mode
+            const labelEl = document.getElementById('export-format-label');
+            if (labelEl) {
+                const labels = {
+                    complete: '<i class="fas fa-file-export me-1"></i>Format',
+                    academic: '<i class="fas fa-quote-left me-1"></i>Citation Format',
+                    network:  '<i class="fas fa-share-alt me-1"></i>Share Format'
+                };
+                labelEl.innerHTML = labels[mode] || labels.complete;
+            }
+            // Filter format buttons + options by data-modes
+            document.querySelectorAll('#export-unified-panel [data-modes]').forEach(el => {
+                const modes = (el.dataset.modes || '').split(/\s+/);
+                el.classList.toggle('d-none', !modes.includes(mode));
+            });
+            // Activate first visible format button (complete/academic only; network uses generateShareContent)
+            document.querySelectorAll('#export-unified-panel .format-btn').forEach(b => b.classList.remove('active'));
+            if (mode !== 'network') {
+                const firstFormat = document.querySelector(`#export-unified-panel .format-btn[data-modes~="${mode}"]:not(.d-none)`);
+                if (firstFormat) {
+                    window.currentExportFormat = firstFormat.dataset.format;
+                    firstFormat.classList.add('active');
+                }
+            }
+        };
+        
+        window.selectExportFormat = function(format, btn) {
+            window.currentExportFormat = format;
+            // Update format buttons within the unified panel
+            const panel = btn.closest('.export-mode-panel') || document.getElementById('export-unified-panel');
+            if (panel) {
+                panel.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+            }
+            btn.classList.add('active');
+        };
+        
+        window.executeExport = async function() {
+            const mode = window.currentExportMode;
+            const format = window.currentExportFormat;
+            const selectedIds = window.articleCard?.getSelectedArticles?.() || new Set();
+            
+            // Gather options
+            const options = {
+                includeAbstracts: document.getElementById('export-include-abstracts')?.checked,
+                includeSummaries: document.getElementById('export-include-summaries')?.checked,
+                includeMetrics: document.getElementById('export-include-metrics')?.checked,
+                includeFulltext: document.getElementById('export-include-fulltext')?.checked,
+                includeDoi: document.getElementById('export-include-doi')?.checked,
+                includePmid: document.getElementById('export-include-pmid')?.checked,
+                alphabetize: document.getElementById('export-alphabetize')?.checked,
+                includeHashtags: document.getElementById('export-include-hashtags')?.checked,
+                shortenTitles: document.getElementById('export-shorten-titles')?.checked,
+                includeQuery: document.getElementById('export-include-query')?.checked,
+                includeTimestamp: document.getElementById('export-include-timestamp')?.checked,
+                notes: document.getElementById('export-notes')?.value || ''
+            };
+            
+            // Session info
+            const sessionInfo = {
+                searchQuery: document.getElementById('search-query')?.value || '',
+                exportDate: new Date().toISOString(),
+                userNotes: options.notes,
+                vitaiVersion: '3.0',
+                totalArticles: document.querySelectorAll('.article-card:not(.skeleton-card)').length,
+                selectedCount: selectedIds.size
+            };
+            
+            try {
+                // Delegate to actual export system
+                if (window.VITAI?.exportArticles) {
+                    await window.VITAI.exportArticles(format, {
+                        mode,
+                        selectedIds: [...selectedIds],
+                        options,
+                        sessionInfo
+                    });
+                } else {
+                    // Fallback - use legacy window.exportArticles
+                    window.exportArticles(format);
+                }
+                window.toastNotification?.show(`Export started: ${format.toUpperCase()}`, 'success');
+            } catch (err) {
+                console.error('Export failed:', err);
+                window.toastNotification?.show('Export failed', 'error');
+            }
+        };
+        
+        window.generateShareContent = async function(platform) {
+            const selectedIds = window.articleCard?.getSelectedArticles?.() || new Set();
+            const includeHashtags = document.getElementById('export-include-hashtags')?.checked;
+            const shortenTitles = document.getElementById('export-shorten-titles')?.checked;
+            
+            // Get articles to share (selected or current)
+            const articles = [];
+            if (selectedIds.size > 0) {
+                // Get selected articles from repository
+                for (const id of selectedIds) {
+                    const article = window.VITAI?.repository?.getArticleById?.(id);
+                    if (article) articles.push(article);
+                }
+            } else if (window.articleCard?.currentArticle) {
+                articles.push(window.articleCard.currentArticle);
+            }
+            
+            if (articles.length === 0) {
+                window.toastNotification?.show('No articles to share', 'warning');
+                return;
+            }
+            
+            // Generate content based on platform
+            switch (platform) {
+                case 'twitter':
+                    window.VITAI?.shareManager?.shareToTwitter?.(articles, { includeHashtags, shortenTitles });
+                    break;
+                case 'linkedin':
+                    window.VITAI?.shareManager?.shareToLinkedIn?.(articles, { includeHashtags });
+                    break;
+                case 'email':
+                    window.VITAI?.shareManager?.shareViaEmail?.(articles);
+                    break;
+                case 'summary':
+                    const summary = articles.map(a => 
+                        `${shortenTitles && a.title?.length > 100 ? a.title.substring(0, 97) + '...' : a.title}\n` +
+                        `Authors: ${a.authorString || 'Unknown'}\n` +
+                        `DOI: ${a.doi || 'N/A'}\n`
+                    ).join('\n---\n\n');
+                    await navigator.clipboard.writeText(summary);
+                    window.toastNotification?.show('Summary copied to clipboard', 'success');
+                    break;
+            }
+        };
+    </script>
+    
+    <!-- DEITY Framework Entry Point -->
+    <script type="module" src="./scripts/main.js"></script>
+    
+    <!-- Global Function Bridge (for onclick handlers) -->
+    <script>
+        // These will be overwritten by main.js when it loads
+        window.initializeAIModel = function() {
+            console.log('AI Controller not yet loaded');
+        };
+        
+        window.resetAISystem = function() {
+            if (confirm('Reset AI system?')) {
+                location.reload();
+            }
+        };
+        
+        window.exportArticles = function(format) {
+            console.log('Export not yet loaded, format:', format);
+        };
+        
+        window.copyToClipboard = async function(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                console.log('Copied:', text);
+            } catch (e) {
+                console.error('Copy failed:', e);
+            }
+        };
+        
+        // Article card handler proxy - dynamically delegates to VITAI.articleCard when loaded
+        window.articleCard = new Proxy({}, {
+            get: function(target, prop) {
+                // Return actual method from VITAI.articleCard if available
+                if (window.VITAI?.articleCard && typeof window.VITAI.articleCard[prop] === 'function') {
+                    return (...args) => {
+                        const result = window.VITAI.articleCard[prop](...args);
+                        // Auto-open detail window on handleCardClick
+                        if (prop === 'handleCardClick' && window.VITAI_OS?.openWindow) {
+                            window.VITAI_OS.openWindow('detail');
+                        }
+                        return result;
+                    };
+                }
+                // Fallback stub
+                return function() {
+                    console.warn(`ArticleCard.${prop} not yet loaded`);
+                };
+            }
+        });
+        
+        // Navigation controller proxy
+        window.navigationController = new Proxy({}, {
+            get: function(target, prop) {
+                if (window.VITAI?.navigationManager && typeof window.VITAI.navigationManager[prop] === 'function') {
+                    return (...args) => window.VITAI.navigationManager[prop](...args);
+                }
+                // Special handling for backToList in ATRIOM UI
+                if (prop === 'backToList') {
+                    return function() {
+                        // ATRIOM UI: Just focus the articles window
+                        if (window.VITAI_OS?.openWindow) {
+                            window.VITAI_OS.openWindow('articles');
+                            // Close detail window
+                            window.VITAI_OS.closeWindow('detail');
+                        }
+                    };
+                }
+                return function() {
+                    console.warn(`NavigationController.${prop} not yet loaded`);
+                };
+            }
+        });
+    </script>
+</body>
+</html>

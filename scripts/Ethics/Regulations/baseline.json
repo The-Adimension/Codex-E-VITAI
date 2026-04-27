@@ -1,0 +1,226 @@
+{
+    "id": "baseline",
+    "name": "Baseline",
+    "fullName": "Baseline Privacy Standards",
+    "jurisdiction": "Global",
+    "description": "Minimum privacy standards when no specific regulation is selected. Focuses on user control and transparency.",
+    "version": "1.0.0",
+    "lastUpdated": "2024-12-17",
+    "enabled": true,
+    "conditions": [
+        {
+            "id": "consent_explicit",
+            "category": "consent",
+            "label": "Explicit Consent",
+            "description": "User must explicitly opt-in before data processing",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention", "networkAccess"]
+        },
+        {
+            "id": "consent_withdraw",
+            "category": "consent",
+            "label": "Right to Withdraw Consent",
+            "description": "User can withdraw consent at any time",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention"]
+        },
+        {
+            "id": "consent_granular",
+            "category": "consent",
+            "label": "Granular Consent",
+            "description": "User can control consent per feature",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "consent_age_verification",
+            "category": "consent",
+            "label": "Age Verification",
+            "description": "User confirms they are of legal age",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "right_access",
+            "category": "data_rights",
+            "label": "Right to Access",
+            "description": "User can view their personal data",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "right_deletion",
+            "category": "data_rights",
+            "label": "Right to Deletion",
+            "description": "User can request deletion of their data",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "right_portability",
+            "category": "data_rights",
+            "label": "Data Portability",
+            "description": "User can export their data in machine-readable format",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "right_correction",
+            "category": "data_rights",
+            "label": "Right to Correction",
+            "description": "User can correct inaccurate personal data",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "right_restriction",
+            "category": "data_rights",
+            "label": "Right to Restrict Processing",
+            "description": "User can restrict how their data is processed",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing"]
+        },
+        {
+            "id": "right_objection",
+            "category": "data_rights",
+            "label": "Right to Object",
+            "description": "User can object to specific data processing",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing"]
+        },
+        {
+            "id": "data_minimization",
+            "category": "data_handling",
+            "label": "Data Minimization",
+            "description": "Only collect data necessary for the stated purpose",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "data_retention_period",
+            "category": "data_handling",
+            "label": "Data Retention Period (Days)",
+            "description": "Maximum days to retain user data (0 = session only)",
+            "valueType": "number",
+            "required": true,
+            "defaultValue": 365,
+            "minValue": 0,
+            "maxValue": 3650,
+            "appliesToFeatures": ["dataRetention"]
+        },
+        {
+            "id": "data_encryption",
+            "category": "data_handling",
+            "label": "Data Encryption",
+            "description": "Encrypt stored data at rest",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["dataRetention"]
+        },
+        {
+            "id": "data_anonymization",
+            "category": "data_handling",
+            "label": "Data Anonymization",
+            "description": "Anonymize personal identifiers where possible",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing"]
+        },
+        {
+            "id": "data_local_only",
+            "category": "data_handling",
+            "label": "Local Storage Only",
+            "description": "All data stays on user's device only",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "transparency_notice",
+            "category": "transparency",
+            "label": "Privacy Notice",
+            "description": "Clear privacy notice is provided to users",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "transparency_breach",
+            "category": "transparency",
+            "label": "Breach Notification",
+            "description": "Users notified of any data breaches",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "transparency_audit",
+            "category": "transparency",
+            "label": "Audit Trail",
+            "description": "Maintain audit log of sensitive actions",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        },
+        {
+            "id": "transparency_purpose",
+            "category": "transparency",
+            "label": "Purpose Limitation",
+            "description": "Data used only for stated purposes",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"]
+        }
+    ],
+    "categories": {
+        "consent": {
+            "label": "Consent",
+            "description": "User consent requirements",
+            "icon": "bi-check-circle"
+        },
+        "data_rights": {
+            "label": "Data Rights",
+            "description": "User rights over their data",
+            "icon": "bi-person-check"
+        },
+        "data_handling": {
+            "label": "Data Handling",
+            "description": "How data is collected, stored, and processed",
+            "icon": "bi-database"
+        },
+        "transparency": {
+            "label": "Transparency",
+            "description": "Openness about data practices",
+            "icon": "bi-eye"
+        }
+    }
+}

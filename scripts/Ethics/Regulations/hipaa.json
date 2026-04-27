@@ -1,0 +1,262 @@
+{
+    "id": "hipaa",
+    "name": "HIPAA",
+    "fullName": "Health Insurance Portability and Accountability Act",
+    "jurisdiction": "United States",
+    "description": "US federal law protecting sensitive patient health information (PHI). Applies to covered entities and business associates handling healthcare data.",
+    "version": "1.0.0",
+    "lastUpdated": "2024-12-17",
+    "enabled": true,
+    "legalReference": "45 CFR Parts 160, 162, 164",
+    "effectiveDate": "2003-04-14",
+    "conditions": [
+        {
+            "id": "consent_explicit",
+            "category": "consent",
+            "label": "Authorization for PHI Disclosure",
+            "description": "Written authorization required before using or disclosing PHI except for treatment, payment, or healthcare operations.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["aiProcessing", "dataRetention", "networkAccess"],
+            "legalBasis": "45 CFR § 164.508"
+        },
+        {
+            "id": "consent_withdraw",
+            "category": "consent",
+            "label": "Right to Revoke Authorization",
+            "description": "Individual can revoke authorization at any time in writing.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["aiProcessing", "dataRetention"],
+            "legalBasis": "45 CFR § 164.508(b)(5)"
+        },
+        {
+            "id": "consent_granular",
+            "category": "consent",
+            "label": "Specific Authorization",
+            "description": "Authorization must be specific about information, purpose, and recipients.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.508(c)"
+        },
+        {
+            "id": "consent_age_verification",
+            "category": "consent",
+            "label": "Minor's PHI",
+            "description": "Special rules for minor's health information; parental consent may be required.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.502(g)"
+        },
+        {
+            "id": "right_access",
+            "category": "data_rights",
+            "label": "Access to PHI",
+            "description": "Individual has right to access, inspect, and obtain a copy of their PHI.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.524"
+        },
+        {
+            "id": "right_deletion",
+            "category": "data_rights",
+            "label": "Not Applicable",
+            "description": "HIPAA does not provide a right to deletion. Medical records must be retained per state law.",
+            "valueType": "not_applicable",
+            "required": false,
+            "defaultValue": null,
+            "appliesToFeatures": [],
+            "legalBasis": "N/A - HIPAA requires retention"
+        },
+        {
+            "id": "right_portability",
+            "category": "data_rights",
+            "label": "Receive Copy of PHI",
+            "description": "Individual can receive copy of PHI in electronic format if maintained electronically.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.524(c)(2)"
+        },
+        {
+            "id": "right_correction",
+            "category": "data_rights",
+            "label": "Right to Amend",
+            "description": "Individual can request amendment of PHI they believe is inaccurate or incomplete.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.526"
+        },
+        {
+            "id": "right_restriction",
+            "category": "data_rights",
+            "label": "Request Restrictions",
+            "description": "Individual can request restrictions on uses and disclosures of PHI.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "45 CFR § 164.522(a)"
+        },
+        {
+            "id": "right_objection",
+            "category": "data_rights",
+            "label": "Opt-Out of Fundraising",
+            "description": "Individual can opt-out of receiving fundraising communications.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics"],
+            "legalBasis": "45 CFR § 164.514(f)"
+        },
+        {
+            "id": "data_minimization",
+            "category": "data_handling",
+            "label": "Minimum Necessary Standard",
+            "description": "Use, disclose, and request only the minimum amount of PHI necessary for the purpose.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.502(b)"
+        },
+        {
+            "id": "data_retention_period",
+            "category": "data_handling",
+            "label": "Retention Period (Days)",
+            "description": "Medical records retained per state law (typically 6-10 years). Enter retention period.",
+            "valueType": "number",
+            "required": true,
+            "defaultValue": 2190,
+            "minValue": 2190,
+            "maxValue": 3650,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "State laws (typically 6+ years)"
+        },
+        {
+            "id": "data_encryption",
+            "category": "data_handling",
+            "label": "Encryption (Addressable)",
+            "description": "Implement encryption mechanism to protect ePHI at rest and in transit.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["dataRetention", "networkAccess"],
+            "legalBasis": "45 CFR § 164.312(a)(2)(iv), (e)(2)(ii)"
+        },
+        {
+            "id": "data_anonymization",
+            "category": "data_handling",
+            "label": "De-identification",
+            "description": "Remove 18 identifiers to create de-identified data (Safe Harbor method).",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "45 CFR § 164.514(b)"
+        },
+        {
+            "id": "data_local_only",
+            "category": "data_handling",
+            "label": "Local Processing",
+            "description": "Process PHI locally to minimize transmission risks.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Security Rule best practice"
+        },
+        {
+            "id": "transparency_notice",
+            "category": "transparency",
+            "label": "Notice of Privacy Practices",
+            "description": "Provide NPP describing how PHI may be used and disclosed, and individual's rights.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.520"
+        },
+        {
+            "id": "transparency_breach",
+            "category": "transparency",
+            "label": "Breach Notification",
+            "description": "Notify affected individuals within 60 days of discovering a breach of unsecured PHI.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR §§ 164.400-414"
+        },
+        {
+            "id": "transparency_audit",
+            "category": "transparency",
+            "label": "Audit Controls",
+            "description": "Implement hardware, software, and procedural mechanisms to record and examine access to ePHI.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.312(b)"
+        },
+        {
+            "id": "transparency_purpose",
+            "category": "transparency",
+            "label": "Accounting of Disclosures",
+            "description": "Maintain accounting of disclosures for up to 6 years.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "45 CFR § 164.528"
+        },
+        {
+            "id": "baa_required",
+            "category": "transparency",
+            "label": "Business Associate Agreement",
+            "description": "BAA required with any third party that creates, receives, maintains, or transmits PHI.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["networkAccess"],
+            "legalBasis": "45 CFR § 164.502(e)"
+        }
+    ],
+    "categories": {
+        "consent": {
+            "label": "Privacy Rule",
+            "description": "Authorization and consent requirements",
+            "icon": "bi-check-circle"
+        },
+        "data_rights": {
+            "label": "Individual Rights",
+            "description": "Rights regarding PHI access and amendment",
+            "icon": "bi-person-check"
+        },
+        "data_handling": {
+            "label": "Security Rule",
+            "description": "Administrative, physical, and technical safeguards",
+            "icon": "bi-database"
+        },
+        "transparency": {
+            "label": "Breach Notification Rule",
+            "description": "Notice, audit, and breach reporting requirements",
+            "icon": "bi-eye"
+        }
+    },
+    "penalties": {
+        "description": "Civil penalties range from $100 to $50,000 per violation (max $1.5M per year per category). Criminal penalties up to $250,000 and 10 years imprisonment.",
+        "maxFine": "$1,500,000 per violation category per year"
+    }
+}

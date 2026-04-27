@@ -1,0 +1,262 @@
+{
+    "id": "gdpr",
+    "name": "GDPR",
+    "fullName": "General Data Protection Regulation",
+    "jurisdiction": "European Union",
+    "description": "EU regulation on data protection and privacy. Applies to any entity processing data of EU residents.",
+    "version": "1.0.0",
+    "lastUpdated": "2024-12-17",
+    "enabled": true,
+    "legalReference": "Regulation (EU) 2016/679",
+    "effectiveDate": "2018-05-25",
+    "conditions": [
+        {
+            "id": "consent_explicit",
+            "category": "consent",
+            "label": "Explicit Consent (Art. 6, 7)",
+            "description": "User must provide clear affirmative action indicating agreement. Pre-ticked boxes are not valid consent.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention", "networkAccess"],
+            "legalBasis": "Article 6(1)(a), Article 7"
+        },
+        {
+            "id": "consent_withdraw",
+            "category": "consent",
+            "label": "Right to Withdraw Consent (Art. 7.3)",
+            "description": "User can withdraw consent at any time, as easily as it was given.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention"],
+            "legalBasis": "Article 7(3)"
+        },
+        {
+            "id": "consent_granular",
+            "category": "consent",
+            "label": "Granular Consent (Art. 7.2)",
+            "description": "Consent must be distinguishable from other matters and given separately for each processing purpose.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 7(2)"
+        },
+        {
+            "id": "consent_age_verification",
+            "category": "consent",
+            "label": "Child Consent (Art. 8)",
+            "description": "For information society services, verify user is at least 16 years old (or national age limit).",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 8"
+        },
+        {
+            "id": "right_access",
+            "category": "data_rights",
+            "label": "Right of Access (Art. 15)",
+            "description": "User has right to obtain confirmation of processing and access to their personal data.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 15"
+        },
+        {
+            "id": "right_deletion",
+            "category": "data_rights",
+            "label": "Right to Erasure (Art. 17)",
+            "description": "User can request deletion of personal data without undue delay ('Right to be Forgotten').",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 17"
+        },
+        {
+            "id": "right_portability",
+            "category": "data_rights",
+            "label": "Data Portability (Art. 20)",
+            "description": "User can receive their data in structured, machine-readable format and transmit to another controller.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 20"
+        },
+        {
+            "id": "right_correction",
+            "category": "data_rights",
+            "label": "Right to Rectification (Art. 16)",
+            "description": "User can obtain correction of inaccurate personal data without undue delay.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 16"
+        },
+        {
+            "id": "right_restriction",
+            "category": "data_rights",
+            "label": "Right to Restriction (Art. 18)",
+            "description": "User can request restriction of processing in certain circumstances.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "Article 18"
+        },
+        {
+            "id": "right_objection",
+            "category": "data_rights",
+            "label": "Right to Object (Art. 21)",
+            "description": "User can object to processing based on legitimate interests, including profiling.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "Article 21"
+        },
+        {
+            "id": "data_minimization",
+            "category": "data_handling",
+            "label": "Data Minimization (Art. 5.1c)",
+            "description": "Personal data must be adequate, relevant, and limited to what is necessary.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 5(1)(c)"
+        },
+        {
+            "id": "data_retention_period",
+            "category": "data_handling",
+            "label": "Storage Limitation (Art. 5.1e)",
+            "description": "Data kept no longer than necessary. Enter maximum retention period in days.",
+            "valueType": "number",
+            "required": true,
+            "defaultValue": 365,
+            "minValue": 1,
+            "maxValue": 1095,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "Article 5(1)(e)"
+        },
+        {
+            "id": "data_encryption",
+            "category": "data_handling",
+            "label": "Security Measures (Art. 32)",
+            "description": "Implement appropriate technical measures including encryption of personal data.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "Article 32"
+        },
+        {
+            "id": "data_anonymization",
+            "category": "data_handling",
+            "label": "Pseudonymization (Art. 25)",
+            "description": "Implement pseudonymization as a data protection by design measure.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "Article 25"
+        },
+        {
+            "id": "data_local_only",
+            "category": "data_handling",
+            "label": "Data Localization",
+            "description": "Keep data within jurisdiction / on user device only (reduces cross-border transfer concerns).",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Chapter V (International Transfers)"
+        },
+        {
+            "id": "transparency_notice",
+            "category": "transparency",
+            "label": "Privacy Notice (Art. 13, 14)",
+            "description": "Provide comprehensive information about data processing at the time of collection.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Articles 13, 14"
+        },
+        {
+            "id": "transparency_breach",
+            "category": "transparency",
+            "label": "Breach Notification (Art. 33, 34)",
+            "description": "Notify supervisory authority within 72 hours of breach discovery; notify users if high risk.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Articles 33, 34"
+        },
+        {
+            "id": "transparency_audit",
+            "category": "transparency",
+            "label": "Records of Processing (Art. 30)",
+            "description": "Maintain records of all processing activities under your responsibility.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 30"
+        },
+        {
+            "id": "transparency_purpose",
+            "category": "transparency",
+            "label": "Purpose Limitation (Art. 5.1b)",
+            "description": "Data collected for specified, explicit, legitimate purposes; not processed incompatibly.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Article 5(1)(b)"
+        },
+        {
+            "id": "dpia_required",
+            "category": "transparency",
+            "label": "DPIA Required (Art. 35)",
+            "description": "Data Protection Impact Assessment required for high-risk processing.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["aiProcessing"],
+            "legalBasis": "Article 35"
+        }
+    ],
+    "categories": {
+        "consent": {
+            "label": "Consent (Chapter II)",
+            "description": "Lawful basis and consent requirements",
+            "icon": "bi-check-circle"
+        },
+        "data_rights": {
+            "label": "Data Subject Rights (Chapter III)",
+            "description": "Rights of data subjects",
+            "icon": "bi-person-check"
+        },
+        "data_handling": {
+            "label": "Data Protection (Chapter IV)",
+            "description": "Controller and processor obligations",
+            "icon": "bi-database"
+        },
+        "transparency": {
+            "label": "Transparency (Chapter III)",
+            "description": "Information and communication requirements",
+            "icon": "bi-eye"
+        }
+    },
+    "penalties": {
+        "description": "Non-compliance can result in fines up to €20 million or 4% of annual global turnover, whichever is higher.",
+        "maxFine": "€20,000,000 or 4% of annual global turnover"
+    }
+}

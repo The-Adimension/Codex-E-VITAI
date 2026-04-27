@@ -1,0 +1,259 @@
+<!-- 
+    TemplateEthics.html
+    Privacy dashboard and ethics-related templates for VITAI
+    DEITY Framework: Informatics > Templates
+    
+    Sections:
+    - privacy-indicator: Header privacy badge/button
+    - privacy-dashboard: Full privacy dashboard panel
+    - privacy-commitment: Individual privacy promise item
+    - regulation-badge: Regulation indicator badge
+    - regulation-section: Regulation details section
+    - trust-badge: Trust level indicator
+    - data-inventory: Data storage inventory item
+    - external-connection: Active connection display
+-->
+
+<!-- SECTION: privacy-indicator -->
+<button class="privacy-indicator-btn {{scoreClass}}" onclick="window.privacyDashboard.toggleDashboard()" title="Privacy Status: {{score}}/100">
+    <i class="fas fa-shield-alt"></i>
+    <span class="privacy-score">{{score}}</span>
+    <span class="regulation-indicator">{{regulationLabel}}</span>
+</button>
+<!-- END -->
+
+<!-- SECTION: privacy-dashboard -->
+<div class="privacy-dashboard-overlay" onclick="window.privacyDashboard.closeDashboard()"></div>
+<div class="privacy-dashboard-panel">
+    <header class="privacy-dashboard-header">
+        <div class="header-title">
+            <i class="fas fa-shield-alt"></i>
+            <h2>Privacy Dashboard</h2>
+        </div>
+        <div class="header-regulation-badge">
+            {{{regulationBadgeHTML}}}
+        </div>
+        <button class="privacy-close-btn" onclick="window.privacyDashboard.closeDashboard()">
+            <i class="fas fa-times"></i>
+        </button>
+    </header>
+
+    {{{regulationSectionHTML}}}
+
+    <section class="privacy-score-section">
+        <div class="privacy-score-circle {{scoreClass}}">
+            <span class="score-value">{{score}}</span>
+            <span class="score-label">Privacy Score</span>
+        </div>
+        <div class="privacy-score-description">
+            {{{scoreDescription}}}
+        </div>
+    </section>
+
+    <section class="privacy-section">
+        <h3><i class="fas fa-check-double"></i> Privacy Commitments</h3>
+        <p class="section-note">These statements are verifiable through the application code.</p>
+        <div class="privacy-promises-grid">
+            {{{commitmentsHTML}}}
+        </div>
+    </section>
+
+    <section class="privacy-section">
+        <h3><i class="fas fa-broadcast-tower"></i> Real-Time Privacy Status</h3>
+        <div class="privacy-status-grid">
+            {{{statusGridHTML}}}
+        </div>
+    </section>
+
+    {{#if hasExternalConnections}}
+    <section class="privacy-section">
+        <h3><i class="fas fa-link"></i> Active External Connections</h3>
+        <div class="connections-list">
+            {{{connectionsHTML}}}
+        </div>
+    </section>
+    {{/if}}
+
+    <section class="privacy-section">
+        <h3><i class="fas fa-database"></i> Data Inventory</h3>
+        {{{dataInventoryHTML}}}
+    </section>
+
+    <section class="privacy-section">
+        <h3><i class="fas fa-trash-alt"></i> Data Control</h3>
+        <div class="data-control-buttons d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-warning btn-sm" onclick="if(confirm('Are you sure you want to clear your entire search history?')) window.privacyDashboard.clearSearchHistory()">
+                <i class="fas fa-history me-1"></i>Clear Search History
+            </button>
+            <button class="btn btn-outline-warning btn-sm" onclick="if(confirm('Are you sure you want to delete all locally cached AI summaries?')) window.privacyDashboard.clearSummaryCache()">
+                <i class="fas fa-brain me-1"></i>Clear AI Summaries
+            </button>
+            <button class="btn btn-outline-danger btn-sm" onclick="if(confirm('WARNING: This will permanently delete ALL local data, preferences, caches, and AI models. Are you extremely sure you wish to proceed?')) window.privacyDashboard.clearAllData()">
+                <i class="fas fa-trash me-1"></i>Clear All Data
+            </button>
+        </div>
+    </section>
+
+    <footer class="privacy-dashboard-footer">
+        <p class="small text-muted mb-0">
+            <i class="fas fa-code me-1"></i>
+            All privacy claims are verifiable in the open-source code.
+        </p>
+    </footer>
+</div>
+<!-- END -->
+
+<!-- SECTION: privacy-commitment -->
+<div class="privacy-promise {{#if isActive}}active{{/if}}">
+    <div class="promise-icon">
+        <i class="fas {{icon}}"></i>
+    </div>
+    <div class="promise-content">
+        <h4>{{title}}</h4>
+        <p>{{description}}</p>
+        {{#if isVerifiable}}
+        <small class="text-muted">
+            <i class="fas fa-check-circle text-success me-1"></i>
+            Verifiable in: <code>{{linkedTo}}</code>
+        </small>
+        {{/if}}
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: regulation-badge -->
+<span class="badge {{badgeClass}}" title="{{description}}">
+    <i class="{{icon}} me-1"></i>{{name}}
+    {{#if jurisdiction}}<small class="ms-1 opacity-75">({{jurisdiction}})</small>{{/if}}
+</span>
+<!-- END -->
+
+<!-- SECTION: regulation-section -->
+<section class="privacy-section regulation-section">
+    <h3><i class="fas fa-balance-scale"></i> Active Regulation</h3>
+    <div class="regulation-info">
+        <div class="regulation-header d-flex align-items-center gap-2 mb-2">
+            {{{regulationBadge}}}
+            <span class="regulation-jurisdiction text-muted">{{jurisdiction}}</span>
+        </div>
+        <p class="regulation-description">{{description}}</p>
+        
+        {{#if hasConditions}}
+        <div class="regulation-conditions mt-3">
+            <h5 class="small text-muted mb-2">Compliance Conditions</h5>
+            {{{conditionsHTML}}}
+        </div>
+        {{/if}}
+        
+        <div class="regulation-actions mt-3">
+            <button class="btn btn-sm btn-outline-primary" onclick="window.regulationEngine.showRegulationPicker()">
+                <i class="fas fa-exchange-alt me-1"></i>Change Regulation
+            </button>
+        </div>
+    </div>
+</section>
+<!-- END -->
+
+<!-- SECTION: condition-row -->
+<div class="condition-row d-flex align-items-center gap-2 py-2 border-bottom">
+    <span class="condition-status">
+        {{#if isAnswered}}
+        <i class="fas fa-check-circle text-success"></i>
+        {{else}}
+        <i class="fas fa-question-circle text-warning"></i>
+        {{/if}}
+    </span>
+    <span class="condition-text flex-grow-1">{{question}}</span>
+    {{#unless isAnswered}}
+    <button class="btn btn-xs btn-outline-primary" onclick="window.regulationEngine.answerCondition('{{conditionId}}')">
+        Answer
+    </button>
+    {{/unless}}
+</div>
+<!-- END -->
+
+<!-- SECTION: trust-badge -->
+<span class="{{badgeClass}}" title="{{description}}">
+    {{emoji}} {{label}}
+</span>
+<!-- END -->
+
+<!-- SECTION: trust-dot -->
+<span class="trust-dot" 
+      style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: {{dotColor}};"
+      title="{{label}}: {{description}}">
+</span>
+<!-- END -->
+
+<!-- SECTION: medical-safety-warning -->
+<div class="alert alert-warning small py-2 px-3 mt-2 mb-0 d-flex align-items-start" role="alert">
+    <i class="fas fa-exclamation-triangle me-2 mt-1 flex-shrink-0"></i>
+    <div>
+        <strong>Medical Safety Notice:</strong> {{safetyMessage}}. 
+        This AI-generated content may contain inaccuracies. 
+        <strong>Always verify against the original source.</strong>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: status-item -->
+<div class="status-item {{statusClass}}">
+    <i class="fas {{icon}}"></i>
+    <div class="status-info">
+        <span class="status-label">{{label}}</span>
+        <span class="status-value">{{value}}</span>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: connection-item -->
+<div class="connection-item">
+    <div class="connection-info">
+        <strong>{{service}}</strong>
+        <span class="connection-purpose">{{purpose}}</span>
+        <span class="connection-data">Data shared: {{dataShared}}</span>
+    </div>
+    <span class="connection-time">{{formattedTime}}</span>
+</div>
+<!-- END -->
+
+<!-- SECTION: data-inventory-local -->
+<div class="data-inventory-section mb-3">
+    <h5 class="small text-muted mb-2"><i class="fas fa-hdd me-1"></i>Local Storage</h5>
+    <div class="data-items">
+        {{#each items}}
+        <div class="data-item d-flex justify-content-between align-items-center py-1 border-bottom">
+            <div>
+                <code class="small">{{key}}</code>
+                <span class="text-muted small ms-2">{{purpose}}</span>
+            </div>
+            {{#if userControl}}
+            <button class="btn btn-xs btn-link text-danger" onclick="window.privacyDashboard.clearItem('{{key}}')" title="Delete">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+            {{/if}}
+        </div>
+        {{/each}}
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: data-inventory-external -->
+<div class="data-inventory-section mb-3">
+    <h5 class="small text-muted mb-2"><i class="fas fa-cloud me-1"></i>External APIs</h5>
+    <div class="data-items">
+        {{#each apis}}
+        <div class="data-item py-2 border-bottom">
+            <div class="d-flex justify-content-between align-items-center">
+                <strong>{{service}}</strong>
+                <code class="small text-muted">{{domain}}</code>
+            </div>
+            <div class="small text-muted mt-1">
+                <span class="me-3"><i class="fas fa-info-circle me-1"></i>{{purpose}}</span>
+                <span><i class="fas fa-share-alt me-1"></i>Shares: {{dataShared}}</span>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</div>
+<!-- END -->

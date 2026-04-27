@@ -1,0 +1,311 @@
+{
+    "id": "ukgdpr",
+    "name": "UK GDPR",
+    "fullName": "UK General Data Protection Regulation",
+    "jurisdiction": "United Kingdom",
+    "description": "UK data protection law post-Brexit, combining UK GDPR with the Data Protection Act 2018. Applies to processing of UK residents' data.",
+    "version": "1.0.0",
+    "lastUpdated": "2024-12-20",
+    "enabled": true,
+    "legalReference": "UK GDPR + Data Protection Act 2018",
+    "effectiveDate": "2021-01-01",
+    "supervisoryAuthority": "Information Commissioner's Office (ICO)",
+    "conditions": [
+        {
+            "id": "consent_explicit",
+            "category": "consent",
+            "label": "Explicit Consent (Art. 6, 7)",
+            "description": "User must provide clear affirmative action indicating agreement. Pre-ticked boxes are not valid consent.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention", "networkAccess"],
+            "legalBasis": "UK GDPR Article 6(1)(a), Article 7"
+        },
+        {
+            "id": "consent_withdraw",
+            "category": "consent",
+            "label": "Right to Withdraw Consent (Art. 7.3)",
+            "description": "User can withdraw consent at any time, as easily as it was given.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing", "dataRetention"],
+            "legalBasis": "UK GDPR Article 7(3)"
+        },
+        {
+            "id": "consent_granular",
+            "category": "consent",
+            "label": "Granular Consent (Art. 7.2)",
+            "description": "Consent must be distinguishable from other matters and given separately for each processing purpose.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 7(2)"
+        },
+        {
+            "id": "consent_age_verification",
+            "category": "consent",
+            "label": "Child Consent (Art. 8 / DPA 2018 s.9)",
+            "description": "For information society services, verify user is at least 13 years old (UK age of digital consent).",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 8, DPA 2018 Section 9"
+        },
+        {
+            "id": "right_access",
+            "category": "data_rights",
+            "label": "Right of Access (Art. 15)",
+            "description": "User has right to obtain confirmation of processing and access to their personal data within one month.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 15"
+        },
+        {
+            "id": "right_deletion",
+            "category": "data_rights",
+            "label": "Right to Erasure (Art. 17)",
+            "description": "User can request deletion of personal data without undue delay ('Right to be Forgotten').",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 17"
+        },
+        {
+            "id": "right_portability",
+            "category": "data_rights",
+            "label": "Data Portability (Art. 20)",
+            "description": "User can receive their data in structured, machine-readable format and transmit to another controller.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 20"
+        },
+        {
+            "id": "right_correction",
+            "category": "data_rights",
+            "label": "Right to Rectification (Art. 16)",
+            "description": "User can obtain correction of inaccurate personal data without undue delay.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 16"
+        },
+        {
+            "id": "right_restriction",
+            "category": "data_rights",
+            "label": "Right to Restriction (Art. 18)",
+            "description": "User can request restriction of processing in certain circumstances.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "UK GDPR Article 18"
+        },
+        {
+            "id": "right_objection",
+            "category": "data_rights",
+            "label": "Right to Object (Art. 21)",
+            "description": "User can object to processing based on legitimate interests, including profiling.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "UK GDPR Article 21"
+        },
+        {
+            "id": "right_human_review",
+            "category": "data_rights",
+            "label": "Automated Decision Making (Art. 22)",
+            "description": "User has right not to be subject to solely automated decisions with legal/significant effects, with right to human review.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["aiProcessing"],
+            "legalBasis": "UK GDPR Article 22"
+        },
+        {
+            "id": "data_minimization",
+            "category": "data_handling",
+            "label": "Data Minimization (Art. 5.1c)",
+            "description": "Personal data must be adequate, relevant, and limited to what is necessary.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 5(1)(c)"
+        },
+        {
+            "id": "data_retention_period",
+            "category": "data_handling",
+            "label": "Storage Limitation (Art. 5.1e)",
+            "description": "Data kept no longer than necessary. Enter maximum retention period in days.",
+            "valueType": "number",
+            "required": true,
+            "defaultValue": 365,
+            "minValue": 1,
+            "maxValue": 1095,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "UK GDPR Article 5(1)(e)"
+        },
+        {
+            "id": "data_encryption",
+            "category": "data_handling",
+            "label": "Security Measures (Art. 32)",
+            "description": "Implement appropriate technical measures including encryption of personal data.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "UK GDPR Article 32"
+        },
+        {
+            "id": "data_anonymization",
+            "category": "data_handling",
+            "label": "Pseudonymization (Art. 25)",
+            "description": "Implement pseudonymization as a data protection by design measure.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "UK GDPR Article 25"
+        },
+        {
+            "id": "data_local_only",
+            "category": "data_handling",
+            "label": "Data Localization",
+            "description": "Keep data within jurisdiction / on user device only. International transfers require adequacy decisions or safeguards.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Chapter V (International Transfers)"
+        },
+        {
+            "id": "data_international_transfer",
+            "category": "data_handling",
+            "label": "International Data Transfer Bridge",
+            "description": "UK-EU Data Bridge enables transfers to EU/EEA. Other transfers require adequacy decisions or appropriate safeguards.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["networkAccess"],
+            "legalBasis": "UK GDPR Articles 44-49, UK Extension to EU-US Data Privacy Framework"
+        },
+        {
+            "id": "transparency_notice",
+            "category": "transparency",
+            "label": "Privacy Notice (Art. 13, 14)",
+            "description": "Provide comprehensive information about data processing at the time of collection.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Articles 13, 14"
+        },
+        {
+            "id": "transparency_breach",
+            "category": "transparency",
+            "label": "Breach Notification (Art. 33, 34)",
+            "description": "Notify ICO within 72 hours of breach discovery; notify users if high risk to their rights and freedoms.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Articles 33, 34"
+        },
+        {
+            "id": "transparency_audit",
+            "category": "transparency",
+            "label": "Records of Processing (Art. 30)",
+            "description": "Maintain records of all processing activities under your responsibility.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 30"
+        },
+        {
+            "id": "transparency_purpose",
+            "category": "transparency",
+            "label": "Purpose Limitation (Art. 5.1b)",
+            "description": "Data collected for specified, explicit, legitimate purposes; not processed incompatibly.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "UK GDPR Article 5(1)(b)"
+        },
+        {
+            "id": "dpia_required",
+            "category": "transparency",
+            "label": "DPIA Required (Art. 35)",
+            "description": "Data Protection Impact Assessment required for high-risk processing as per ICO guidance.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["aiProcessing"],
+            "legalBasis": "UK GDPR Article 35"
+        },
+        {
+            "id": "ico_registration",
+            "category": "compliance",
+            "label": "ICO Registration",
+            "description": "Most organizations processing personal data must register with the Information Commissioner's Office.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "DPA 2018 Part 3"
+        }
+    ],
+    "categories": {
+        "consent": {
+            "label": "Consent (Chapter II)",
+            "description": "Lawful basis and consent requirements",
+            "icon": "bi-check-circle"
+        },
+        "data_rights": {
+            "label": "Data Subject Rights (Chapter III)",
+            "description": "Rights of data subjects under UK GDPR",
+            "icon": "bi-person-check"
+        },
+        "data_handling": {
+            "label": "Data Protection (Chapter IV)",
+            "description": "Controller and processor obligations",
+            "icon": "bi-database"
+        },
+        "transparency": {
+            "label": "Transparency (Chapter III)",
+            "description": "Information and communication requirements",
+            "icon": "bi-eye"
+        },
+        "compliance": {
+            "label": "UK Compliance",
+            "description": "UK-specific regulatory requirements",
+            "icon": "bi-building"
+        }
+    },
+    "penalties": {
+        "description": "Non-compliance can result in fines up to £17.5 million or 4% of annual global turnover, whichever is higher. The ICO can also issue enforcement notices and prosecution for criminal offences.",
+        "maxFine": "£17,500,000 or 4% of annual global turnover",
+        "supervisoryAuthority": "Information Commissioner's Office (ICO)"
+    },
+    "ukSpecific": {
+        "ageOfDigitalConsent": 13,
+        "icoGuidanceUrl": "https://ico.org.uk/for-organisations/guide-to-data-protection/",
+        "adequacyDecisions": [
+            "European Union / EEA (UK-EU Data Bridge)",
+            "Countries with UK adequacy decisions"
+        ],
+        "notes": "Post-Brexit, UK has its own data protection regime based on the UK GDPR (retained EU law) and the Data Protection Act 2018. The UK has been granted adequacy by the EU until June 2025 (extendable)."
+    }
+}

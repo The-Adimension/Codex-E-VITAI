@@ -1,0 +1,71 @@
+<!-- 
+    TemplateArticleList.html
+    Article list container templates for VITAI research platform
+    DEITY Framework: Informatics > Templates
+    
+    Sections:
+    - header: List header with count and filter toggle
+    - empty: Empty state when no articles
+    - count-display: Article count display
+-->
+
+<!-- SECTION: header -->
+<div class="articles-header d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex align-items-center gap-2">
+        <h5 class="mb-0">
+            <i class="fas fa-newspaper me-2"></i>Results
+        </h5>
+        <span id="article-count-display" class="badge bg-secondary">{{count}} articles</span>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-secondary" onclick="window.toggleFilterBar()" title="Filter articles">
+            <i class="fas fa-filter me-1"></i>Filter
+        </button>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Export articles">
+                <i class="fas fa-download me-1"></i>Export
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#" onclick="window.exportArticles('json')"><i class="fas fa-code me-2"></i>JSON</a></li>
+                <li><a class="dropdown-item" href="#" onclick="window.exportArticles('csv')"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+                <li><a class="dropdown-item" href="#" onclick="window.exportArticles('pdf')"><i class="fas fa-file-pdf me-2"></i>PDF</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: empty -->
+<div class="text-center text-muted py-5">
+    <i class="fas fa-search fa-3x mb-3 opacity-25"></i>
+    <p class="mb-2">No articles found.</p>
+    <small>Try adjusting your search terms or filters.</small>
+</div>
+<!-- END -->
+
+<!-- SECTION: count-display -->
+<span class="badge bg-secondary">{{count}} articles</span>
+<!-- END -->
+
+<!-- SECTION: filtered-count -->
+<span class="text-info"><i class="fas fa-filter me-1"></i>{{filtered}} of {{total}} articles</span>
+<!-- END -->
+
+<!-- SECTION: loading -->
+<div class="text-center py-5">
+    <div class="spinner-border text-primary mb-3" role="status">
+        <span class="visually-hidden">Loading articles...</span>
+    </div>
+    <p class="text-muted">Loading articles...</p>
+</div>
+<!-- END -->
+
+<!-- SECTION: error -->
+<div class="alert alert-danger m-3" role="alert">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    <strong>Error loading articles:</strong> {{errorMessage}}
+    <button class="btn btn-sm btn-outline-danger ms-3" onclick="{{retryFunction}}">
+        <i class="fas fa-redo me-1"></i>Retry
+    </button>
+</div>
+<!-- END -->

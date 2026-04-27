@@ -1,0 +1,273 @@
+{
+    "id": "ccpa",
+    "name": "CCPA/CPRA",
+    "fullName": "California Consumer Privacy Act / California Privacy Rights Act",
+    "jurisdiction": "California, United States",
+    "description": "California state law granting consumers rights over their personal information. CPRA (2023) amended and strengthened CCPA.",
+    "version": "1.0.0",
+    "lastUpdated": "2024-12-17",
+    "enabled": true,
+    "legalReference": "Cal. Civ. Code §§ 1798.100-199.100",
+    "effectiveDate": "2020-01-01",
+    "conditions": [
+        {
+            "id": "consent_explicit",
+            "category": "consent",
+            "label": "Opt-Out Model",
+            "description": "CCPA uses opt-out model for sale/sharing. Explicit consent required for sensitive personal information.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "networkAccess"],
+            "legalBasis": "§ 1798.120, § 1798.121"
+        },
+        {
+            "id": "consent_withdraw",
+            "category": "consent",
+            "label": "Right to Opt-Out",
+            "description": "Consumer can opt-out of sale or sharing of personal information at any time.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "networkAccess"],
+            "legalBasis": "§ 1798.120"
+        },
+        {
+            "id": "consent_granular",
+            "category": "consent",
+            "label": "Category-Specific Consent",
+            "description": "Consumers can limit use of sensitive personal information to specific purposes.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.121"
+        },
+        {
+            "id": "consent_age_verification",
+            "category": "consent",
+            "label": "Minor's Information",
+            "description": "Opt-in consent required for consumers under 16; parental consent for under 13.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": false,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.120(c)"
+        },
+        {
+            "id": "right_access",
+            "category": "data_rights",
+            "label": "Right to Know",
+            "description": "Consumer can request disclosure of personal information collected, sources, purposes, and third parties.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.100, § 1798.110"
+        },
+        {
+            "id": "right_deletion",
+            "category": "data_rights",
+            "label": "Right to Delete",
+            "description": "Consumer can request deletion of personal information collected from them.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.105"
+        },
+        {
+            "id": "right_portability",
+            "category": "data_rights",
+            "label": "Data Portability",
+            "description": "Consumer can obtain their personal information in portable, readily usable format.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.100(d)"
+        },
+        {
+            "id": "right_correction",
+            "category": "data_rights",
+            "label": "Right to Correct",
+            "description": "Consumer can request correction of inaccurate personal information.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.106"
+        },
+        {
+            "id": "right_restriction",
+            "category": "data_rights",
+            "label": "Limit Use of Sensitive PI",
+            "description": "Consumer can limit use and disclosure of sensitive personal information.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "§ 1798.121"
+        },
+        {
+            "id": "right_objection",
+            "category": "data_rights",
+            "label": "Opt-Out of Profiling",
+            "description": "Consumer can opt-out of automated decision-making technology/profiling.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["aiProcessing"],
+            "legalBasis": "§ 1798.185(a)(16)"
+        },
+        {
+            "id": "data_minimization",
+            "category": "data_handling",
+            "label": "Data Minimization (CPRA)",
+            "description": "Collection, use, retention, and sharing must be reasonably necessary and proportionate.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.100(c)"
+        },
+        {
+            "id": "data_retention_period",
+            "category": "data_handling",
+            "label": "Retention Period (Days)",
+            "description": "Retain personal information only as long as reasonably necessary for disclosed purpose.",
+            "valueType": "number",
+            "required": true,
+            "defaultValue": 365,
+            "minValue": 1,
+            "maxValue": 1825,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "§ 1798.100(a)(3)"
+        },
+        {
+            "id": "data_encryption",
+            "category": "data_handling",
+            "label": "Reasonable Security",
+            "description": "Implement reasonable security measures appropriate to the nature of personal information.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["dataRetention"],
+            "legalBasis": "§ 1798.100(e)"
+        },
+        {
+            "id": "data_anonymization",
+            "category": "data_handling",
+            "label": "De-Identification",
+            "description": "De-identified information not subject to CCPA if cannot be re-identified.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["analytics", "aiProcessing"],
+            "legalBasis": "§ 1798.140(m)"
+        },
+        {
+            "id": "data_local_only",
+            "category": "data_handling",
+            "label": "Local Processing",
+            "description": "Process data locally to minimize sharing with third parties.",
+            "valueType": "boolean",
+            "required": false,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "Best practice"
+        },
+        {
+            "id": "transparency_notice",
+            "category": "transparency",
+            "label": "Notice at Collection",
+            "description": "Provide notice of categories of PI collected and purposes before or at collection.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.100(b)"
+        },
+        {
+            "id": "transparency_breach",
+            "category": "transparency",
+            "label": "Data Breach Liability",
+            "description": "Private right of action for data breaches due to failure to maintain reasonable security.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.150"
+        },
+        {
+            "id": "transparency_audit",
+            "category": "transparency",
+            "label": "Risk Assessments (CPRA)",
+            "description": "Perform and submit cybersecurity audits and risk assessments for high-risk processing.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.185(a)(15)"
+        },
+        {
+            "id": "transparency_purpose",
+            "category": "transparency",
+            "label": "Purpose Limitation",
+            "description": "Cannot use PI for additional purposes without further notice and consent.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.100(a)(1)"
+        },
+        {
+            "id": "dnsmpi_link",
+            "category": "transparency",
+            "label": "Do Not Sell/Share Link",
+            "description": "Provide clear 'Do Not Sell or Share My Personal Information' link on homepage.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.135"
+        },
+        {
+            "id": "non_discrimination",
+            "category": "data_rights",
+            "label": "Non-Discrimination",
+            "description": "Cannot discriminate against consumers who exercise their privacy rights.",
+            "valueType": "boolean",
+            "required": true,
+            "defaultValue": true,
+            "appliesToFeatures": ["all"],
+            "legalBasis": "§ 1798.125"
+        }
+    ],
+    "categories": {
+        "consent": {
+            "label": "Consumer Rights",
+            "description": "Opt-out and consent requirements",
+            "icon": "bi-check-circle"
+        },
+        "data_rights": {
+            "label": "Consumer Rights",
+            "description": "Rights to know, delete, correct, and opt-out",
+            "icon": "bi-person-check"
+        },
+        "data_handling": {
+            "label": "Business Obligations",
+            "description": "Collection, retention, and security requirements",
+            "icon": "bi-database"
+        },
+        "transparency": {
+            "label": "Notice & Accountability",
+            "description": "Disclosure and audit requirements",
+            "icon": "bi-eye"
+        }
+    },
+    "penalties": {
+        "description": "Administrative fines up to $2,500 per unintentional violation, $7,500 per intentional violation or violations involving minors. Private right of action for data breaches ($100-$750 per consumer per incident).",
+        "maxFine": "$7,500 per intentional violation"
+    }
+}

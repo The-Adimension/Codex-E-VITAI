@@ -1,0 +1,363 @@
+<!-- 
+    TemplateArticleCard.html
+    Article card templates for VITAI research platform
+    DEITY Framework: Informatics > Templates
+    
+    Sections:
+    - skeleton: Loading skeleton card
+    - card: List view article card
+    - detail: Full article detail view
+    - author-chip: Author badge with links
+    - ai-bar: AI summary controls bar
+    - social-share: Social sharing section
+-->
+
+<!-- SECTION: skeleton -->
+<div class="card article-card skeleton-card" aria-hidden="true">
+    <div class="card-body">
+        <div class="article-card-badges mb-2">
+            <span class="skeleton" style="width: 40px; height: 20px; display: inline-block;"></span>
+            <span class="skeleton" style="width: 50px; height: 20px; display: inline-block;"></span>
+        </div>
+        <div class="skeleton skeleton-title" style="width: 90%; height: 1.2em; margin-bottom: 0.5rem;"></div>
+        <div class="skeleton skeleton-title" style="width: 70%; height: 1.2em; margin-bottom: 0.75rem;"></div>
+        <div class="skeleton skeleton-text" style="width: 60%; height: 0.9em; margin-bottom: 0.5rem;"></div>
+        <div class="skeleton skeleton-text" style="width: 80%; height: 0.85em;"></div>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: card -->
+<!-- C2 FIX: onclick/onkeydown live on the <article> itself (the focusable element).
+     Previously they sat on the inner <div class="card-content">, which meant
+     synthetic activations targeting the focused element did nothing:
+       - articleEl.click() on the focused <article> never bubbled down to the inner div
+       - screen-reader "activate"/"click on link" gestures fire on the focused node
+       - automated tooling (Playwright, axe, end-to-end tests) target the article
+     For a medical-research app reliability+a11y matter: keyboard users tabbing to
+     the card and pressing Enter must always open the detail view. -->
+<article class="article-card" data-id="{{id}}" tabindex="0" aria-label="{{titleEscaped}}"
+         onclick="window.articleCard.handleCardClick('{{id}}')"
+         onkeydown="window.articleCard._handleCardKeydown(event, '{{id}}')">
+    <!-- Selection Checkbox -->
+    <label class="card-select" onclick="event.stopPropagation()">
+        <input type="checkbox" class="card-checkbox" data-article-id="{{id}}" onchange="window.articleCard.toggleSelection('{{id}}', this.checked)" aria-label="Select article for export">
+        <span class="checkmark"></span>
+    </label>
+    
+    <!-- Card Main Content -->
+    <div class="card-content">
+        <!-- Top Row: Badges + Title -->
+        <div class="card-header-row">
+            <div class="card-badges">
+                {{#if isOpenAccess}}<span class="card-badge badge-oa" title="Open Access"><i class="fas fa-unlock-alt"></i></span>{{/if}}
+                {{#if hasPMCID}}<span class="card-badge badge-fulltext" title="Full Text Available"><i class="fas fa-file-alt"></i></span>{{/if}}
+                {{#if articleType}}<span class="card-badge badge-type">{{articleTypeFormatted}}</span>{{/if}}
+                <span class="card-badge badge-year">{{year}}</span>
+            </div>
+            <h3 class="card-title">{{{title}}}</h3>
+        </div>
+        
+        <!-- Bottom Row: Meta -->
+        <div class="card-meta-row">
+            <span class="meta-author">{{authorDisplay}}</span>
+            {{#if journal}}<span class="meta-sep">·</span><span class="meta-journal">{{journal}}</span>{{/if}}
+            {{#if hasCitations}}<span class="meta-sep">·</span><span class="meta-cite"><i class="fas fa-quote-right"></i>{{citations}}</span>{{/if}}
+        </div>
+    </div>
+</article>
+<!-- END -->
+
+<!-- SECTION: detail -->
+<article class="paper-article" data-pmid="{{pmid}}" data-pmcid="{{pmcid}}" data-doi="{{doi}}">
+    
+    <!-- ===== PAPER TITLE ===== -->
+    <h1 class="paper-title">{{{title}}}</h1>
+    
+    <!-- ===== METADATA BAR: All Links Visible ===== -->
+    <div class="paper-meta">
+        <!-- Access Badge -->
+        {{#if isOpenAccess}}
+        <span class="meta-badge meta-oa"><i class="fas fa-unlock-alt"></i>Open Access</span>
+        {{else}}
+        <span class="meta-badge meta-closed"><i class="fas fa-lock"></i>Closed</span>
+        {{/if}}
+        {{#if articleType}}<span class="meta-badge meta-type">{{articleTypeFormatted}}</span>{{/if}}
+        
+        <!-- Journal -->
+        {{#if journalSearchUrl}}
+        <a href="{{journalSearchUrl}}" target="_blank" rel="noopener" class="meta-link" title="Find more from this journal">
+            <i class="fas fa-book-open"></i>{{journalName}}
+        </a>
+        {{else}}
+        <span class="meta-badge"><i class="fas fa-book-open"></i>{{journalName}}</span>
+        {{/if}}
+        
+        <!-- Year -->
+        {{#if pubYear}}<span class="meta-badge"><i class="far fa-calendar"></i>{{pubYear}}</span>{{/if}}
+        
+        <!-- All ID Links - Always Visible -->
+        <a href="https://pubmed.ncbi.nlm.nih.gov/{{pmid}}/" target="_blank" rel="noopener" class="meta-link meta-id" title="View on PubMed">
+            <i class="fas fa-database"></i>PMID: {{pmid}}
+        </a>
+        {{#if hasPMCID}}
+        <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/{{pmcid}}/" target="_blank" rel="noopener" class="meta-link meta-id" title="Full text on PMC">
+            <i class="fas fa-file-medical-alt"></i>PMC: {{pmcid}}
+        </a>
+        {{/if}}
+        {{#if doi}}
+        <a href="{{doiUrl}}" target="_blank" rel="noopener" class="meta-link meta-id" title="Digital Object Identifier">
+            <i class="fas fa-fingerprint"></i>DOI {{doiUrl}}
+        </a>
+        <button class="meta-copy-btn" onclick="window.articleCard?.copyCurrentArticleLink(this); event.stopPropagation();" title="Copy article link">
+            <i class="fas fa-copy"></i>
+        </button>
+        {{/if}}
+        <a href="https://europepmc.org/article/MED/{{pmid}}" target="_blank" rel="noopener" class="meta-link" title="View on EuropePMC">
+            <i class="fas fa-globe-europe"></i>EuropePMC
+        </a>
+        {{#if hasPdfUrl}}
+        <a href="{{pdfUrl}}" target="_blank" rel="noopener" class="meta-link meta-pdf" title="Download PDF">
+            <i class="fas fa-file-pdf"></i>PDF
+        </a>
+        {{/if}}
+        {{#if hasCitations}}<span class="meta-badge meta-citations"><i class="fas fa-quote-right"></i>{{citations}} cited</span>{{/if}}
+    </div>
+    
+    <!-- ===== COLLAPSIBLE SECTIONS ===== -->
+    
+    <!-- 1. Authors - Digital Networks Lookup -->
+    <details class="paper-expand">
+        <summary><i class="fas fa-users"></i>Authors - Digital Networks Lookup</summary>
+        <div class="expand-content paper-authors">
+            {{{authorBadgesHTML}}}
+        </div>
+    </details>
+    
+    <!-- 2. Ready to Share on Social Media -->
+    <details class="paper-expand">
+        <summary><i class="fas fa-share-alt"></i>Ready to Share on Social Media</summary>
+        <div class="expand-content paper-share">
+            {{{socialShareHTML}}}
+        </div>
+    </details>
+    
+    <!-- 3. Local AI Summarisation -->
+    <details class="paper-expand">
+        <summary><i class="fas fa-brain"></i>Local AI Summarisation</summary>
+        <div class="expand-content">
+            <div class="paper-ai-bar" id="ai-bar-{{pmid}}">
+                {{{aiBarHTML}}}
+            </div>
+            <div class="paper-summary" id="ai-summary-result-{{pmid}}">
+                <div class="summary-placeholder">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Select a method above and click Generate</span>
+                </div>
+            </div>
+        </div>
+    </details>
+    
+    <!-- 4. Metrics Badges -->
+    <details class="paper-expand">
+        <summary><i class="fas fa-chart-bar"></i>Metrics Badges</summary>
+        <div class="expand-content paper-metrics" id="detail-badges-{{pmid}}">
+            <div class="metrics-loading">
+                <i class="fas fa-spinner fa-spin"></i>Loading metrics...
+            </div>
+        </div>
+    </details>
+    
+    <!-- 5. Cited by -->
+    <!-- C3: bind to ontoggle on <details> (not click on <summary>) so programmatic
+         opens (details.open=true), assistive-tech activations, and Find-in-Page
+         expand-all also trigger the fetch. The dataset.loaded guard inside
+         loadCitations makes this idempotent on repeat collapses/opens. -->
+    <details class="paper-expand" id="citations-expand-{{pmid}}"
+             ontoggle="if(this.open) window.articleCard.loadCitations('{{pmid}}')">
+        <summary>
+            <i class="fas fa-quote-right"></i>Cited by ({{citations}})
+        </summary>
+        <div id="citations-content-{{pmid}}" class="expand-content">
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-spin"></i>Loading citations...
+            </div>
+        </div>
+    </details>
+    
+    <!-- 6. Abstract -->
+    <details class="paper-expand">
+        <summary><i class="fas fa-file-alt"></i>Abstract</summary>
+        <div class="expand-content paper-abstract">
+            {{{abstract}}}
+        </div>
+    </details>
+    
+    <!-- 7. Full Article Text (if PMCID available) -->
+    <!-- C3: bind to ontoggle on <details> (not click on <summary>) so programmatic
+         and a11y opens still fetch. dataset.loaded guard ensures idempotency. -->
+    {{#if hasPMCID}}
+    <details class="paper-expand" id="fulltext-expand-{{pmid}}"
+             ontoggle="if(this.open) window.articleCard.loadFullText('{{pmcid}}', '{{pmid}}')">
+        <summary>
+            <i class="fas fa-book-reader"></i>Full Article Text
+        </summary>
+        <div id="fulltext-content-{{pmid}}" class="expand-content">
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-spin"></i>Loading full text...
+            </div>
+        </div>
+    </details>
+    {{/if}}
+    
+    <!-- ===== KEYWORDS (inline below sections) ===== -->
+    {{#if hasKeywords}}
+    <div class="paper-keywords" id="keywords-container-{{pmid}}">
+        {{{keywordsHTML}}}
+    </div>
+    {{/if}}
+</article>
+<!-- END -->
+
+<!-- SECTION: author-chip -->
+<span class="author-chip">
+    <a href="{{pubmedSearchUrl}}" target="_blank" rel="noopener" class="author-name-link" title="Find publications by {{fullName}} on PubMed">
+        {{fullName}}
+    </a>
+    <span class="author-links">
+        <a href="{{googleScholarUrl}}" target="_blank" rel="noopener" class="author-social-link author-academic" title="Google Scholar">
+            <i class="fas fa-graduation-cap"></i>
+        </a>
+        <a href="{{europePmcUrl}}" target="_blank" rel="noopener" class="author-social-link author-academic" title="EuropePMC">
+            <i class="fas fa-book-medical"></i>
+        </a>
+        <a href="{{researchGateUrl}}" target="_blank" rel="noopener" class="author-social-link author-academic" title="ResearchGate">
+            <i class="fab fa-researchgate"></i>
+        </a>
+        <a href="{{linkedinUrl}}" target="_blank" rel="noopener" class="author-social-link" title="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="{{twitterUrl}}" target="_blank" rel="noopener" class="author-social-link" title="X/Twitter">
+            {{{xTwitterIcon}}}
+        </a>
+    </span>
+</span>
+<!-- END -->
+
+<!-- SECTION: ai-bar -->
+<!-- Status Indicator -->
+<div class="ai-status {{statusClass}}" id="ai-status-{{pmid}}">
+    <span class="status-dot"></span>
+    <span class="status-label">{{statusLabel}}</span>
+</div>
+
+<!-- Method Selector -->
+<div class="ai-method-select">
+    {{{methodSelectorHTML}}}
+</div>
+
+<!-- Actions -->
+<div class="ai-actions">
+    {{#if needsModelLoad}}
+    <button class="ai-btn ai-btn-load" onclick="window.initializeAIModel()" id="ai-load-btn-{{pmid}}" title="Load AI Model">
+        <i class="fas fa-download"></i>Load Model
+    </button>
+    {{/if}}
+    {{#if isLoading}}
+    <button class="ai-btn" disabled>
+        <i class="fas fa-spinner fa-spin"></i>Loading...
+    </button>
+    {{/if}}
+    <button class="ai-btn ai-btn-generate" onclick="window.articleCard.summarizeAbstract('{{pmid}}')" id="summarize-btn-{{pmid}}">
+        <i class="fas fa-magic"></i>Generate
+    </button>
+    <button class="ai-btn ai-btn-settings" onclick="window.articleCard._openAISettings()" title="AI Settings">
+        <i class="fas fa-cog"></i>
+    </button>
+</div>
+<!-- END -->
+
+<!-- SECTION: social-share -->
+<div class="social-sharing" data-pmid="{{pmid}}" data-doi="{{doiUrl}}" data-title="{{titleEscaped}}" data-author="{{firstAuthorLastName}}">
+    <!-- Social Post Preview -->
+    <div class="social-post-preview mb-3 p-3 rounded position-relative">
+        <p class="mb-2 social-post-text" id="social-post-text-{{pmid}}">{{socialPost}}</p>
+        <div class="d-flex justify-content-between align-items-center">
+            <small class="char-count {{charWarningClass}}">
+                <i class="fas fa-text-width me-1"></i><span id="char-count-{{pmid}}">{{charCount}}</span>/280 characters
+            </small>
+            <button class="btn btn-link btn-sm p-0" onclick="window.articleCard.regenerateSocialPost('{{pmid}}')" title="Generate new post">
+                <i class="fas fa-sync-alt me-1"></i>Regenerate
+            </button>
+        </div>
+    </div>
+    
+    <!-- Copy Button -->
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <button class="btn btn-outline-secondary btn-sm" onclick="window.articleCard.copySocialPost('{{pmid}}')">
+            <i class="far fa-copy me-1"></i>Copy Text
+        </button>
+    </div>
+    
+    <!-- Share Buttons -->
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{twitterShareUrl}}" target="_blank" rel="noopener" class="btn btn-dark btn-sm share-btn" data-platform="twitter" id="twitter-btn-{{pmid}}">
+            {{{xTwitterIconWhite}}}X/Twitter
+        </a>
+        <a href="{{linkedinShareUrl}}" target="_blank" rel="noopener" class="btn btn-primary btn-sm share-btn" data-platform="linkedin" id="linkedin-btn-{{pmid}}">
+            <i class="fab fa-linkedin me-1"></i>LinkedIn
+        </a>
+        <a href="{{facebookShareUrl}}" target="_blank" rel="noopener" class="btn btn-sm share-btn share-btn-facebook" data-platform="facebook" id="facebook-btn-{{pmid}}">
+            <i class="fab fa-facebook-f me-1"></i>Facebook
+        </a>
+        <a href="{{redditShareUrl}}" target="_blank" rel="noopener" class="btn btn-sm share-btn share-btn-reddit" data-platform="reddit" id="reddit-btn-{{pmid}}">
+            <i class="fab fa-reddit-alien me-1"></i>Reddit
+        </a>
+        <a href="mailto:?subject={{titleEncoded}}&body={{emailBody}}" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-envelope me-1"></i>Email
+        </a>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: empty-state -->
+<div class="text-center text-muted py-5">
+    <i class="fas fa-search fa-3x mb-3 opacity-25"></i>
+    <p>No articles found.</p>
+</div>
+<!-- END -->
+
+<!-- SECTION: summary-result -->
+<div class="mb-2">{{{methodBadge}}}</div>
+{{#if isWarning}}<small class="text-warning d-block mb-2"><i class="fas fa-exclamation-triangle me-1"></i>AI unavailable - using fallback method</small>{{/if}}
+<div class="summary-content">
+    {{{content}}}
+</div>
+<!-- END -->
+
+<!-- SECTION: generating-feedback -->
+<div class="text-center py-4 generating-feedback">
+    <div class="spinner-border spinner-border-sm text-primary mb-2" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="text-muted mb-0 small">Using <strong>{{methodName}}</strong>...</p>
+</div>
+<!-- END -->
+
+<!-- SECTION: fulltext-section -->
+<div class="fulltext-section mb-4">
+    <h6 class="fw-bold">{{sectionTitle}}</h6>
+    <p class="small text-muted">~{{wordCount}} words</p>
+    <div class="section-content">{{{sectionContent}}}</div>
+</div>
+<!-- END -->
+
+<!-- SECTION: error-state -->
+<div class="error-state d-flex align-items-center gap-2 py-2">
+    <i class="fas fa-exclamation-circle text-danger"></i>
+    <span class="text-danger">{{errorMessage}}</span>
+    <button class="btn btn-sm btn-outline-danger ms-2" onclick="{{retryFunction}}">
+        <i class="fas fa-redo me-1"></i>Retry
+    </button>
+</div>
+<!-- END -->

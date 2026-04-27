@@ -1,0 +1,153 @@
+<!-- 
+    TemplateAIBox.html
+    AI summary and chat interface templates for VITAI
+    DEITY Framework: Informatics > Templates
+    
+    Sections:
+    - summary-container: AI summary display container
+    - chat-message: Individual chat message
+    - typing-indicator: AI thinking indicator
+    - progress-indicator: Generation progress
+    - method-badge: Summary method label
+-->
+
+<!-- SECTION: summary-container -->
+<div class="ai-summary-container" data-pmid="{{pmid}}">
+    <div class="ai-summary-header d-flex justify-content-between align-items-center mb-2">
+        <h6 class="mb-0"><i class="fas fa-robot me-2"></i>AI Summary</h6>
+        {{{methodBadge}}}
+    </div>
+    <div class="ai-summary-content">
+        {{{summaryContent}}}
+    </div>
+    {{#if showDisclaimer}}
+    <div class="ai-disclaimer small text-muted mt-2 pt-2 border-top">
+        <i class="fas fa-info-circle me-1"></i>
+        AI-generated summary. Always verify against the original source.
+    </div>
+    {{/if}}
+</div>
+<!-- END -->
+
+<!-- SECTION: chat-message -->
+<div class="{{senderClass}}-message mb-2">
+    <small class="{{labelClass}} fw-bold">{{senderLabel}}</small>
+    <div class="message-content mt-1">{{{messageContent}}}</div>
+</div>
+<!-- END -->
+
+<!-- SECTION: typing-indicator -->
+<div class="ai-message mb-2 typing-indicator">
+    <small class="text-muted">AI:</small>
+    <div class="message-content">
+        <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm me-2" role="status">
+                <span class="visually-hidden">Thinking...</span>
+            </div>
+            <small class="text-muted">Analyzing medical content...</small>
+        </div>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: progress-indicator -->
+<div class="ai-message mb-2 progress-indicator">
+    <small class="text-muted">AI:</small>
+    <div class="message-content">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <div class="spinner-border spinner-border-sm me-2 text-primary" role="status">
+                    <span class="visually-hidden">Generating response...</span>
+                </div>
+                <small class="text-muted generation-status-text">Generating response...</small>
+                <div class="progress ms-3" style="width: 100px; height: 6px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                         role="progressbar" 
+                         style="width: {{progressPercent}}%"></div>
+                </div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger cancel-generation-btn" 
+                    title="Cancel Generation"
+                    onclick="if(window.VITAI?.lifecycleManager) window.VITAI.lifecycleManager.cancel();"
+                    style="border-radius: 50%; width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: method-badge -->
+<span class="{{badgeClass}}" title="{{description}}">
+    {{{icon}}} {{label}}
+    {{#if timestamp}}<small class="ms-1 opacity-75">{{formattedTime}}</small>{{/if}}
+</span>
+<!-- END -->
+
+<!-- SECTION: method-badge-compact -->
+<span class="badge {{colorClass}} small">
+    <i class="{{iconClass}} me-1"></i>{{label}}
+</span>
+<!-- END -->
+
+<!-- SECTION: summary-placeholder -->
+<div class="summary-placeholder">
+    <i class="fas fa-lightbulb"></i>
+    <span>Select a method above and click Generate</span>
+</div>
+<!-- END -->
+
+<!-- SECTION: summary-loading -->
+<div class="text-center py-3 position-relative">
+    <div class="spinner-border spinner-border-sm text-primary mb-2" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="text-muted mb-0 small">Generating summary...</p>
+    <button class="btn btn-sm btn-outline-danger position-absolute" 
+            title="Cancel Generation"
+            onclick="if(window.VITAI?.lifecycleManager) window.VITAI.lifecycleManager.cancel();"
+            style="right: 10px; top: 10px; border-radius: 50%; width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center;">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+<!-- END -->
+
+<!-- SECTION: summary-error -->
+<div class="alert alert-warning py-2 px-3 mb-0">
+    <i class="fas fa-exclamation-triangle me-2"></i>
+    {{errorMessage}}
+</div>
+<!-- END -->
+
+<!-- SECTION: ai-not-ready -->
+<div class="text-center py-2">
+    <em class="text-muted d-block mb-3">AI model not loaded. Initialization is required to generate summaries.</em>
+    <button class="btn btn-sm btn-primary" onclick="if(window.initializeAIModel) window.initializeAIModel(); else if(window.VITAI_OS) window.VITAI_OS.openWindow('terminal');">
+        <i class="fas fa-microchip me-1"></i> Initialize Local AI
+    </button>
+</div>
+<!-- END -->
+
+<!-- SECTION: formatted-summary -->
+{{{badgeHTML}}}
+<div class="ai-summary-formatted">{{{formattedContent}}}</div>
+<!-- END -->
+
+<!-- SECTION: safety-warning -->
+<div class="alert alert-warning small py-2 px-3 mt-2 mb-0 d-flex align-items-start" role="alert">
+    <i class="fas fa-exclamation-triangle me-2 mt-1 flex-shrink-0"></i>
+    <div>
+        <strong>Medical Safety Notice:</strong> {{safetyMessage}}
+        This AI-generated content may contain inaccuracies. 
+        <strong>Always verify against the original source.</strong>
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: disclaimer -->
+<div class="ai-disclaimer small text-muted mt-2 pt-2 border-top">
+    <i class="fas fa-shield-alt me-1"></i>
+    <strong>Notice:</strong> AI-generated summaries are for research assistance only. 
+    Medical decisions should be based on verified sources and professional judgment.
+</div>
+<!-- END -->

@@ -1,0 +1,169 @@
+<!-- 
+    TemplateFilters.html
+    Filter bar and filter chip templates for VITAI
+    DEITY Framework: Informatics > Templates
+    
+    Sections:
+    - filter-bar: Full filter panel with all controls
+    - active-filters: Active filters summary
+    - filter-chip: Individual filter chip
+-->
+
+<!-- SECTION: filter-bar -->
+<div class="filter-bar p-3 mb-3 bg-light rounded border">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Articles</h6>
+        <button class="btn btn-sm btn-link text-muted p-0" onclick="window.filterBar.hide()" title="Close filter bar">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="row g-2">
+        <!-- Keyword Filter -->
+        <div class="col-12 col-md-6">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" class="form-control" id="filter-keyword" 
+                       placeholder="Filter by keyword..." 
+                       value="{{keyword}}">
+            </div>
+        </div>
+        
+        <!-- Year Range -->
+        <div class="col-6 col-md-3">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text">From</span>
+                <input type="number" class="form-control" id="filter-year-from" 
+                       placeholder="Year" min="1900" max="{{currentYear}}"
+                       value="{{yearFrom}}">
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text">To</span>
+                <input type="number" class="form-control" id="filter-year-to" 
+                       placeholder="Year" min="1900" max="{{currentYear}}"
+                       value="{{yearTo}}">
+            </div>
+        </div>
+        
+        <!-- Checkboxes -->
+        <div class="col-12">
+            <div class="d-flex flex-wrap gap-3 mt-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="filter-open-access" 
+                           {{#if openAccessChecked}}checked{{/if}}>
+                    <label class="form-check-label small" for="filter-open-access">
+                        <i class="fas fa-lock-open me-1 text-success"></i>Open Access Only
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="filter-full-text" 
+                           {{#if hasFullTextChecked}}checked{{/if}}>
+                    <label class="form-check-label small" for="filter-full-text">
+                        <i class="fas fa-file-alt me-1 text-primary"></i>Has Full Text
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="col-12">
+            <div class="d-flex gap-2 mt-2">
+                <button class="btn btn-outline-secondary btn-sm w-100" id="clear-filters-btn">
+                    <i class="fas fa-undo me-1"></i>Reset All Filters
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Active Filters Summary -->
+    <div id="active-filters-summary" class="mt-2 small text-muted" style="{{#unless hasActiveFilters}}display: none;{{/unless}}">
+        <i class="fas fa-info-circle me-1"></i>
+        <span id="filter-count">{{activeFilterCount}}</span> filter(s) active
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: active-filters -->
+<div class="active-filters d-flex flex-wrap gap-2 mb-3">
+    {{#each filters}}
+    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+        {{label}}: {{value}}
+        <button class="btn-close btn-close-sm ms-1" onclick="window.filterBar.removeFilter('{{key}}')" aria-label="Remove filter"></button>
+    </span>
+    {{/each}}
+    {{#if hasFilters}}
+    <button class="btn btn-sm btn-link text-muted p-0" onclick="window.filterBar.clearFilters()">
+        Clear all
+    </button>
+    {{/if}}
+</div>
+<!-- END -->
+
+<!-- SECTION: filter-chip -->
+<span class="badge {{colorClass}} {{#if isActive}}active{{/if}}" 
+      onclick="window.filterBar.toggleFilter('{{filterKey}}', '{{filterValue}}')"
+      role="button" tabindex="0">
+    {{#if icon}}<i class="{{icon}} me-1"></i>{{/if}}
+    {{label}}
+    {{#if count}}<small class="ms-1 opacity-75">({{count}})</small>{{/if}}
+</span>
+<!-- END -->
+
+<!-- SECTION: journal-chips -->
+<div class="filter-group mb-3">
+    <div class="filter-group-header mb-2">
+        <span class="filter-group-label">
+            <i class="fas fa-book me-1"></i>Journals
+        </span>
+    </div>
+    <div class="filter-chips">
+        {{#each journals}}
+        <span class="badge bg-light text-dark border {{#if isSelected}}border-primary bg-primary-subtle{{/if}}" 
+              onclick="window.filterBar.toggleJournal('{{name}}')"
+              role="button" tabindex="0">
+            {{name}} <small class="opacity-75">({{count}})</small>
+        </span>
+        {{/each}}
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: type-chips -->
+<div class="filter-group mb-3">
+    <div class="filter-group-header mb-2">
+        <span class="filter-group-label">
+            <i class="fas fa-tags me-1"></i>Article Types
+        </span>
+    </div>
+    <div class="filter-chips">
+        {{#each types}}
+        <span class="badge bg-light text-dark border {{#if isSelected}}border-info bg-info-subtle{{/if}}" 
+              onclick="window.filterBar.toggleType('{{value}}')"
+              role="button" tabindex="0">
+            {{label}} <small class="opacity-75">({{count}})</small>
+        </span>
+        {{/each}}
+    </div>
+</div>
+<!-- END -->
+
+<!-- SECTION: year-chips -->
+<div class="filter-group mb-3">
+    <div class="filter-group-header mb-2">
+        <span class="filter-group-label">
+            <i class="fas fa-calendar me-1"></i>Publication Year
+        </span>
+    </div>
+    <div class="filter-chips">
+        {{#each years}}
+        <span class="badge bg-light text-dark border {{#if isSelected}}border-success bg-success-subtle{{/if}}" 
+              onclick="window.filterBar.toggleYear('{{year}}')"
+              role="button" tabindex="0">
+            {{year}} <small class="opacity-75">({{count}})</small>
+        </span>
+        {{/each}}
+    </div>
+</div>
+<!-- END -->
